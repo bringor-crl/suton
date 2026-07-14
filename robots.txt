@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /crm/
+
+Sitemap: https://suton.by/sitemap.xml

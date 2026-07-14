@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сдать квартиру в управление в Минске — доход выше долгосрока | Suton</title>
+<meta name="description" content="Сдайте квартиру в субаренду или доверительное управление в Минске. Три модели дохода, калькулятор расчёта, 4 уровня защиты квартиры. Suton — квартира работает, вы нет.">
+<link rel="canonical" href="https://suton.by/sdat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Suton">
+<meta property="og:title" content="Сколько принесёт ваша квартира? Посчитайте за 30 секунд">
+<meta property="og:description" content="Субаренда, управление 75–80% или гарантия + апсайд. Калькулятор дохода по ставкам минского рынка.">
+<meta property="og:url" content="https://suton.by/sdat/">
+<meta property="og:image" content="https://suton.by/assets/img/og.png">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Доверительное управление и субаренда квартир",
+  "provider": { "@type": "LocalBusiness", "name": "Suton", "url": "https://suton.by/" },
+  "areaServed": "Минск",
+  "description": "Сдача квартиры в посуточную аренду под управлением оператора: субаренда с фиксированной ставкой, управление за процент, гарантия с апсайдом."
+}
+</script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__in">
+    <a class="brand" href="/" aria-label="Suton — на главную">
+      <img class="brand__mark" src="/assets/img/logo.svg" alt="" width="34" height="34">
+      <span class="brand__name">SUT<span>ON</span></span>
+    </a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/sdat/" aria-current="page">Собственникам</a>
+      <a href="/snyat/">Гостям</a>
+      <a href="/pravila/">Правила</a>
+      <a href="/kontakty/">Контакты</a>
+      <a class="btn btn--amber btn--sm" href="#zayavka">Оставить заявку</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ГЕРОЙ · ночь -->
+  <section class="hero">
+    <div class="container">
+      <p class="kicker">Собственникам</p>
+      <h1>Квартира простаивает или сдана «по знакомству»?<br><em>Пусть зарабатывает всерьёз.</em></h1>
+      <p class="hero__sub">Suton превращает квартиру в работающий актив: посуточные гости, профессиональный уход и доход на 30–50% выше долгосрочной аренды. Вы не отвечаете на звонки, не показываете квартиру и не ищете жильцов.</p>
+      <div class="hero__cta">
+        <a class="btn btn--amber btn--lg" href="#calc">Посчитать мой доход</a>
+        <a class="btn btn--ghost btn--lg" href="#modeli">Три модели работы</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР · день -->
+  <section class="section theme-day" id="calc">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="kicker">Калькулятор дохода</p>
+        <h2>Сколько принесёт ваша квартира</h2>
+        <p class="lead">Сравниваем долгосрочную аренду с тремя моделями Suton. Ставки — ориентиры минского рынка, точную оценку дадим после осмотра.</p>
+      </div>
+      <div class="calc reveal">
+        <div class="calc__panel">
+          <div class="field">
+            <div class="field__row"><label id="l-rooms">Квартира</label></div>
+            <div class="seg" id="c-rooms" role="group" aria-labelledby="l-rooms">
+              <button data-v="studio" aria-pressed="false">Студия</button>
+              <button data-v="r1" aria-pressed="true">1-комн.</button>
+              <button data-v="r2" aria-pressed="false">2-комн.</button>
+              <button data-v="r3" aria-pressed="false">3-комн.</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__row"><label id="l-seg">Класс жилья</label></div>
+            <div class="seg" id="c-seg" role="group" aria-labelledby="l-seg">
+              <button data-v="std" aria-pressed="false">Обычный ЖК</button>
+              <button data-v="new" aria-pressed="true">Новый ЖК</button>
+              <button data-v="center" aria-pressed="false">Центр</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__row">
+              <label for="c-lt">За сколько сдали бы на долгосрок</label>
+              <span class="field__val" id="c-lt-val">850 BYN/мес</span>
+            </div>
+            <input type="range" id="c-lt" min="500" max="3000" step="50" value="850">
+            <p class="field__hint">Это база сравнения — сколько квартира приносила бы «как обычно».</p>
+          </div>
+          <div class="field" style="margin-bottom:0.4rem">
+            <div class="field__row">
+              <label for="c-occ">Ожидаемая загрузка</label>
+              <span class="field__val" id="c-occ-val">78%</span>
+            </div>
+            <input type="range" id="c-occ" min="50" max="95" step="1" value="78">
+            <p class="field__hint">Средняя по рынку Минска — 70–85% в зависимости от локации и сезона.</p>
+          </div>
+          <p class="calc__note" id="c-nightly"></p>
+        </div>
+
+        <div>
+          <div class="calc__models">
+            <div class="model model--base">
+              <div class="model__head"><span class="model__name">Долгосрочная аренда</span><span class="model__val" id="v-base">850 BYN</span></div>
+              <p class="model__sub">как сейчас — база для сравнения</p>
+              <div class="model__bar"><i id="b-base"></i></div>
+            </div>
+            <div class="model" id="g-sub">
+              <div class="model__head"><span class="model__name">Субаренда — фикс</span><span class="model__val" id="v-sub">—</span></div>
+              <p class="model__sub">мы ваш арендатор: платим фиксированно каждый месяц, простой — наш риск</p>
+              <div class="model__bar"><i id="b-sub"></i></div>
+            </div>
+            <div class="model" id="g-mgmt">
+              <div class="model__head"><span class="model__name">Управление 75–80%</span><span class="model__val" id="v-mgmt">—</span></div>
+              <p class="model__sub">вы получаете долю выручки: максимум дохода, сезонность делим вместе</p>
+              <div class="model__bar"><i id="b-mgmt"></i></div>
+            </div>
+            <div class="model" id="g-gar">
+              <div class="model__head"><span class="model__name">Гарантия + апсайд</span><span class="model__val" id="v-gar">—</span></div>
+              <p class="model__sub">минимум — как долгосрок, гарантированно. Сверху — ваша доля от превышения</p>
+              <div class="model__bar"><i id="b-gar"></i></div>
+            </div>
+          </div>
+          <div class="calc__delta" id="c-delta"></div>
+          <p class="calc__note">Расчёт ориентировочный и не является офертой. Точные цифры — после бесплатного осмотра квартиры.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТРИ МОДЕЛИ ПОДРОБНО · ночь -->
+  <section class="section" id="modeli">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="kicker">Три модели</p>
+        <h2>Выберите, как квартира будет на вас работать</h2>
+      </div>
+      <div class="grid grid--3 reveal">
+        <div class="card">
+          <span class="card__num">Модель 01</span>
+          <h3>Субаренда</h3>
+          <p>Мы арендуем квартиру у вас по ставке выше рыночной долгосрочной — и платим её каждый месяц, независимо от загрузки. Простой, ремонт мелочей, гости — наша забота.</p>
+          <p class="mt-1"><strong>Для кого:</strong> цените предсказуемость — деньги в один и тот же день, при любом сезоне.</p>
+        </div>
+        <div class="card">
+          <span class="card__num">Модель 02</span>
+          <h3>Управление 75–80%</h3>
+          <p>Квартира остаётся на вас, мы — операционный партнёр: реклама, гости, уборка, бельё, заселение 24/7. Вы получаете 75–80% выручки, мы — остальное как комиссию.</p>
+          <p class="mt-1"><strong>Для кого:</strong> хотите максимум дохода и готовы делить сезонные колебания.</p>
+        </div>
+        <div class="card">
+          <span class="card__num">Модель 03</span>
+          <h3>Гарантия + апсайд</h3>
+          <p>Гибрид: гарантированный минимум на уровне долгосрочной аренды + ваша доля от всего, что квартира заработает сверху. Худший месяц — как долгосрок, лучший — заметно выше.</p>
+          <p class="mt-1"><strong>Для кого:</strong> хотите «не хуже, чем сейчас» — но с потенциалом роста.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 УРОВНЯ ЗАЩИТЫ · день -->
+  <section class="section theme-day" id="zashchita">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="kicker">Защита квартиры</p>
+        <h2>Четыре уровня защиты — от гостя до договора</h2>
+        <p class="lead">Главный страх собственника — «убьют квартиру». Мы построили защиту так, чтобы этот страх снять системно, а не обещаниями.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <h3>Отбор гостей</h3>
+          <p>Верификация по документам, депозит и правила проживания, которые гость принимает до заезда. Шумные компании отсеиваются на этапе брони.</p>
+        </div>
+        <div class="step">
+          <h3>Осмотр после каждого выезда</h3>
+          <p>Чек-лист состояния квартиры и фотофиксация после каждого гостя. Проблема видна в день выезда, а не через полгода.</p>
+        </div>
+        <div class="step">
+          <h3>Депозит и резерв</h3>
+          <p>Мелкий ущерб покрывает депозит гостя и наш операционный резерв — вы об этом даже не узнаете.</p>
+        </div>
+        <div class="step">
+          <h3>Договор</h3>
+          <p>Ответственность сторон, состояние квартиры при передаче и порядок компенсаций зафиксированы письменно. Работаем официально, как ИП.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ · день -->
+  <section class="section theme-day section--tight" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="kicker">Частые вопросы</p>
+        <h2>Что спрашивают собственники</h2>
+      </div>
+      <div class="reveal">
+        <details class="acc">
+          <summary>Квартиру не «убьют» постоянные заезды?</summary>
+          <div class="acc__body">Посуточная квартира живёт в более щадящем режиме, чем кажется: гости проводят в ней меньше времени, чем постоянные жильцы, а уборка и осмотр проходят после каждого выезда — износ фиксируется сразу, а не копится годами. Плюс депозиты и резерв на мелкий ремонт.</div>
+        </details>
+        <details class="acc">
+          <summary>Кто платит коммунальные?</summary>
+          <div class="acc__body">Зависит от модели: в субаренде коммунальные обычно включаются в наши расходы, в управлении — вычитаются из выручки до раздела. Порядок фиксируем в договоре до запуска — без устных договорённостей.</div>
+        </details>
+        <details class="acc">
+          <summary>Как быстро квартира начнёт приносить доход?</summary>
+          <div class="acc__body">Стандартный запуск — 5–10 дней от подписания договора: фотосъёмка, объявления, ценообразование, комплектация бельём и расходниками. Первые гости — обычно в первую же неделю после публикации.</div>
+        </details>
+        <details class="acc">
+          <summary>Могу ли я расторгнуть договор?</summary>
+          <div class="acc__body">Да. Срок уведомления и порядок выхода прописываются в договоре (обычно 30 дней — чтобы корректно завершить принятые брони). Квартира возвращается вам в зафиксированном при передаче состоянии.</div>
+        </details>
+        <details class="acc">
+          <summary>Что скажут соседи?</summary>
+          <div class="acc__body">Правила проживания запрещают вечеринки и шум — это условие брони, подкреплённое депозитом. Контакт для соседей — наш, не ваш: вопросы решаем мы и сразу.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЗАЯВКА · ночь -->
+  <section class="section" id="zayavka">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Бесплатный осмотр и расчёт под вашу квартиру</h2>
+          <p>Напишите нам в Telegram: адрес и пара фото — этого достаточно. В течение дня вернёмся с предварительной оценкой дохода и предложим время осмотра.</p>
+        </div>
+        <a class="btn btn--amber btn--lg" data-tg href="#" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="/"><img class="brand__mark" src="/assets/img/logo.svg" alt="" width="34" height="34"><span class="brand__name">SUT<span>ON</span></span></a>
+        <p class="footer__tag">Оператор посуточной аренды квартир в Минске. Квартира работает — вы нет.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="/sdat/">Собственникам</a><br>
+        <a href="/snyat/">Гостям</a><br>
+        <a href="/pravila/">Правила проживания</a><br>
+        <a href="/kontakty/">Контакты</a>
+      </div>
+      <div>
+        <h4>Связаться</h4>
+        <a data-tg data-tg-label href="#" rel="noopener">@suton_by</a><br>
+        <a href="/kontakty/">Все способы связи</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Suton · Минск</span>
+      <span>suton.by</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/calc.js" defer></script>
+</body>
+</html>
