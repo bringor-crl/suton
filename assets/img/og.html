@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family: 'Unbounded'; src: local('Unbounded'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    background:
+      radial-gradient(700px 700px at 88% -10%, rgba(245,166,35,.18), transparent 62%),
+      radial-gradient(600px 600px at -5% 110%, rgba(58,49,112,.6), transparent 64%),
+      #17132E;
+    color: #F0EDE4; display: flex; align-items: center; padding: 0 90px; position: relative;
+  }
+  .mark { position: absolute; right: 90px; top: 50%; transform: translateY(-50%); width: 300px; height: 300px; }
+  h1 { font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 600; font-size: 64px; line-height: 1.15; letter-spacing: -0.5px; max-width: 660px; }
+  h1 em { font-style: normal; color: #F5A623; }
+  .kick { font-size: 22px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #F5A623; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+  .kick::before { content: ''; width: 40px; height: 3px; background: #F5A623; border-radius: 2px; }
+  .dom { position: absolute; left: 90px; bottom: 60px; font-size: 26px; font-weight: 700; color: rgba(240,237,228,.55); letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="kick">Минск · Посуточная аренда</div>
+    <h1>Ваша квартира работает.<br><em>Вы — нет.</em></h1>
+  </div>
+  <svg class="mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="lc"><circle cx="32" cy="32" r="30"/></clipPath></defs>
+    <circle cx="32" cy="32" r="30" fill="#17132E"/>
+    <g clip-path="url(#lc)">
+      <rect x="2" y="2" width="30" height="60" fill="#F0EDE4"/>
+      <path d="M32 22a10 10 0 0 0 0 20z" fill="#F5A623"/>
+      <g stroke="#F5A623" stroke-width="3" stroke-linecap="round">
+        <line x1="24.5" y1="32" x2="18" y2="32"/>
+        <line x1="26.7" y1="26.6" x2="21.2" y2="22.6"/>
+        <line x1="26.7" y1="37.4" x2="21.2" y2="41.4"/>
+        <line x1="30" y1="23.4" x2="28" y2="16.8"/>
+        <line x1="30" y1="40.6" x2="28" y2="47.2"/>
+      </g>
+      <rect x="32" y="2" width="30" height="60" fill="#241E45"/>
+      <path d="M47.5 22.5a11 11 0 1 0 6.2 17.4 9 9 0 0 1-6.2-17.4z" fill="#F5A623"/>
+      <circle cx="41" cy="19" r="1.4" fill="#F0EDE4"/>
+      <circle cx="55" cy="46" r="1.1" fill="#F0EDE4"/>
+    </g>
+  </svg>
+  <div class="dom">suton.by</div>
+</body>
+</html>
