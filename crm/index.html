@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Suton CRM — кабинет оператора</title>
+<meta name="description" content="Внутренний кабинет Suton: прозвон, объекты, брони, шахматка.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17132E">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ SUTON CRM — стили ============ */
+:root {
+  --night: #241E45; --midnight: #17132E; --amber: #F5A623; --amber-h: #FFB640; --ivory: #F0EDE4;
+  --bg: #17132E; --surface: #241E45; --surface-2: #2C2555; --text: #F0EDE4;
+  --muted: rgba(240,237,228,.62); --faint: rgba(240,237,228,.36); --line: rgba(240,237,228,.11);
+  --ok: #4CC38A; --warn: #F5A623; --bad: #E5534B;
+  --font-d: 'Unbounded', system-ui, sans-serif; --font-b: 'Manrope', system-ui, sans-serif;
+  --r: 14px; --r-s: 9px;
+}
+[data-theme="light"] {
+  --bg: #F0EDE4; --surface: #FAF8F1; --surface-2: #FFFFFF; --text: #17132E;
+  --muted: rgba(23,19,46,.64); --faint: rgba(23,19,46,.4); --line: rgba(23,19,46,.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+::selection{background:var(--amber);color:#17132E}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-s);padding:.55rem .7rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:0;border-color:transparent}
+input[type="checkbox"]{width:auto;accent-color:var(--amber);transform:scale(1.15)}
+h1,h2,h3{font-family:var(--font-d);font-weight:500;line-height:1.2}
+a{color:var(--amber)}
+
+/* Топбар */
+.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem}
+.top img{width:28px;height:28px}
+.top b{font-family:var(--font-d);font-size:.95rem;letter-spacing:.05em}
+.top b span{color:var(--amber)}
+.top .sp{flex:1}
+.iconbtn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);transition:border-color .2s}
+.iconbtn:hover{border-color:var(--amber)}
+
+/* Навигация-вкладки */
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1 0 auto;min-width:64px;padding:.55rem .5rem .5rem;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700;color:var(--faint);letter-spacing:.02em}
+.tabs button svg{width:20px;height:20px}
+.tabs button.on{color:var(--amber)}
+@media(min-width:900px){
+  body{padding-bottom:0;padding-left:196px}
+  .tabs{top:0;bottom:auto;left:0;right:auto;width:196px;height:100vh;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding-top:64px}
+  .tabs button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:.65rem;padding:.7rem 1.1rem;font-size:.85rem;min-width:0;width:100%}
+  .top{padding-left:1rem}
+  .top{position:fixed;top:0;left:0;right:0}
+  main{padding-top:64px}
+}
+
+main{padding:1rem;max-width:1180px;margin:0 auto}
+.view{display:none}
+.view.on{display:block}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.4rem 0 1rem;flex-wrap:wrap}
+.vhead h2{font-size:1.15rem}
+.vhead .hint{font-size:.78rem;color:var(--faint);width:100%}
+
+/* Карточки/списки */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem;margin-bottom:.8rem}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+.grid3{display:grid;gap:.6rem;grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.grid3{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:.25rem}
+.field-g{margin-bottom:.65rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem 1.1rem;border-radius:999px;font-weight:800;font-size:.88rem;line-height:1;transition:transform .2s,background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-a{background:var(--amber);color:#17132E}
+.btn-a:hover{background:var(--amber-h)}
+.btn-g{border:1.5px solid var(--line)}
+.btn-g:hover{border-color:var(--amber);color:var(--amber)}
+.btn-d{border:1.5px solid transparent;color:var(--bad)}
+.btn-sm{padding:.4rem .75rem;font-size:.78rem}
+
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1rem;margin-bottom:.6rem}
+.item .t{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.item .t b{font-size:1rem}
+.item .sub{font-size:.83rem;color:var(--muted);margin-top:.15rem}
+.item .note{font-size:.83rem;color:var(--muted);margin-top:.4rem;white-space:pre-wrap}
+.item .act{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}
+
+.badge{display:inline-block;padding:.18rem .6rem;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.b-new{background:rgba(245,166,35,.16);color:var(--amber)}
+.b-ok{background:rgba(76,195,138,.16);color:var(--ok)}
+.b-warn{background:rgba(245,166,35,.16);color:var(--amber)}
+.b-bad{background:rgba(229,83,75,.14);color:var(--bad)}
+.b-mut{background:var(--line);color:var(--muted)}
+.due{color:var(--bad);font-weight:800}
+
+/* Шахматка */
+.chess-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table.chess{border-collapse:collapse;font-size:.72rem;min-width:100%}
+.chess th,.chess td{border:1px solid var(--line);text-align:center;min-width:26px;height:32px;padding:0}
+.chess th{font-size:.66rem;color:var(--faint);font-weight:700;padding:.25rem .1rem;background:var(--surface)}
+.chess th.wknd{color:var(--amber)}
+.chess td.obj{position:sticky;left:0;background:var(--surface);text-align:left;padding:.2rem .55rem;font-weight:700;font-size:.76rem;min-width:110px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
+.chess td.today{box-shadow:inset 0 0 0 2px var(--amber)}
+.chess td.bk{background:rgba(245,166,35,.78);cursor:pointer}
+.chess td.bk.st{border-radius:8px 0 0 8px}
+.chess td.bk.en{border-radius:0 8px 8px 0}
+.chess td.bk.in{background:rgba(76,195,138,.7)}
+.chess td.past{opacity:.45}
+.legend{display:flex;gap:1rem;font-size:.75rem;color:var(--muted);margin-top:.5rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+
+/* Диалог */
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--text);padding:0;max-width:560px;width:calc(100vw - 2rem);margin:auto}
+dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+.dlg-h h3{font-size:.95rem}
+.dlg-b{padding:1rem 1.1rem;max-height:70vh;overflow-y:auto}
+.dlg-f{display:flex;justify-content:space-between;gap:.6rem;padding:.8rem 1.1rem;border-top:1px solid var(--line)}
+
+/* Баннеры */
+.banner{display:flex;gap:.7rem;align-items:center;background:rgba(245,166,35,.12);border:1px dashed rgba(245,166,35,.5);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:1rem;font-size:.86rem}
+.banner.red{background:rgba(229,83,75,.1);border-color:rgba(229,83,75,.5)}
+.banner .sp{flex:1}
+
+/* Скрипт звонка */
+.script p{margin-bottom:.7rem}
+.script .say{background:var(--bg);border-left:3px solid var(--amber);border-radius:0 var(--r-s) var(--r-s) 0;padding:.7rem .9rem;margin:.5rem 0;font-size:.92rem}
+.script details{border:1px solid var(--line);border-radius:var(--r-s);margin-bottom:.5rem}
+.script summary{padding:.65rem .9rem;font-weight:700;cursor:pointer;list-style:none;font-size:.9rem}
+.script summary::-webkit-details-marker{display:none}
+.script details>div{padding:0 .9rem .8rem}
+
+/* Осмотр */
+.chk{display:flex;align-items:center;gap:.6rem;padding:.5rem .2rem;border-bottom:1px solid var(--line);font-size:.92rem}
+.chk:last-child{border-bottom:0}
+
+/* Статистика мини */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.7rem .5rem;text-align:center}
+.kpi b{font-family:var(--font-d);font-size:1.15rem;color:var(--amber);display:block}
+.kpi span{font-size:.68rem;color:var(--muted)}
+
+.empty{text-align:center;color:var(--faint);padding:2.2rem 1rem;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--amber);color:var(--text);border-radius:999px;padding:.6rem 1.2rem;font-size:.85rem;font-weight:700;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:900px){.toast{bottom:24px}}
+.muted{color:var(--muted)}.small{font-size:.8rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="/assets/img/favicon.svg" alt="">
+  <b>SUT<span>ON</span> CRM</b>
+  <span class="sp"></span>
+  <button class="iconbtn" id="theme-t" title="Тема" aria-label="Переключить тему">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <button class="iconbtn" id="backup-t" title="Бэкап" aria-label="Экспорт данных">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+  </button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-v="calls" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Прозвон</button>
+  <button data-v="objects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>Объекты</button>
+  <button data-v="chess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16M16 4v16"/></svg>Шахматка</button>
+  <button data-v="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/><path d="M9 15l2 2 4-4"/></svg>Брони</button>
+  <button data-v="inspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Осмотры</button>
+  <button data-v="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Скрипт</button>
+  <button data-v="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg>Расчёт</button>
+  <button data-v="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Данные</button>
+</nav>
+
+<main>
+  <div id="backup-banner" class="banner" style="display:none">
+    ⚠️ Данные менялись, а бэкап не скачивался больше суток.
+    <span class="sp"></span>
+    <button class="btn btn-a btn-sm" onclick="App.exportJSON()">Скачать бэкап</button>
+  </div>
+
+  <!-- ПРОЗВОН -->
+  <section class="view on" id="v-calls">
+    <div class="kpis" id="calls-kpis"></div>
+    <div class="vhead">
+      <h2>Прозвон собственников</h2>
+      <button class="btn btn-a btn-sm" onclick="App.leadForm()">+ Лид</button>
+      <p class="hint">Сортировка: сначала те, кому пора звонить. Красная дата = просрочен.</p>
+    </div>
+    <div id="leads-list"></div>
+  </section>
+
+  <!-- ОБЪЕКТЫ -->
+  <section class="view" id="v-objects">
+    <div class="vhead">
+      <h2>Объекты</h2>
+      <button class="btn btn-a btn-sm" onclick="App.objForm()">+ Объект</button>
+    </div>
+    <div id="obj-list"></div>
+  </section>
+
+  <!-- ШАХМАТКА -->
+  <section class="view" id="v-chess">
+    <div class="vhead">
+      <h2 id="chess-title">Шахматка</h2>
+      <div class="row">
+        <button class="btn btn-g btn-sm" onclick="App.chessNav(-1)">←</button>
+        <button class="btn btn-g btn-sm" onclick="App.chessNav(0)">Сегодня</button>
+        <button class="btn btn-g btn-sm" onclick="App.chessNav(1)">→</button>
+      </div>
+    </div>
+    <div class="chess-wrap" id="chess"></div>
+    <div class="legend">
+      <span><i style="background:rgba(245,166,35,.78)"></i>подтверждена</span>
+      <span><i style="background:rgba(76,195,138,.7)"></i>гость заселён</span>
+      <span><i style="box-shadow:inset 0 0 0 2px var(--amber);background:transparent"></i>сегодня</span>
+    </div>
+  </section>
+
+  <!-- БРОНИ -->
+  <section class="view" id="v-bookings">
+    <div class="vhead">
+      <h2>Брони</h2>
+      <button class="btn btn-a btn-sm" onclick="App.bookForm()">+ Бронь</button>
+      <p class="hint">Овербукинг блокируется автоматически. Выезд 12:00 / заезд 14:00 того же дня — можно.</p>
+    </div>
+    <div id="book-list"></div>
+  </section>
+
+  <!-- ОСМОТРЫ -->
+  <section class="view" id="v-inspect">
+    <div class="vhead">
+      <h2>Осмотры после выезда</h2>
+      <button class="btn btn-a btn-sm" onclick="App.inspForm()">+ Осмотр</button>
+      <p class="hint">Чек-лист фиксирует состояние квартиры в день выезда гостя.</p>
+    </div>
+    <div id="insp-list"></div>
+  </section>
+
+  <!-- СКРИПТ ЗВОНКА -->
+  <section class="view" id="v-script">
+    <div class="vhead"><h2>Скрипт звонка собственнику</h2></div>
+    <div class="panel script">
+      <p class="small muted">Цель звонка — не продать управление, а назначить осмотр. Продаёт осмотр.</p>
+      <h3 style="font-size:.9rem;margin:.8rem 0 .3rem">1 · Открытие (15 сек)</h3>
+      <div class="say">«Здравствуйте, [имя]! Меня зовут Владимир, компания Suton. Вы сдаёте квартиру на [адрес/ЖК]? Звоню, потому что мы берём квартиры в этом доме в управление — собственник получает на 30–50% больше долгосрочной аренды, ничего не делая. Есть две минуты?»</div>
+      <h3 style="font-size:.9rem;margin:.8rem 0 .3rem">2 · Квалификация</h3>
+      <div class="say">«Подскажите: квартира сейчас сдана или простаивает? … За сколько сдаёте / сдавали бы на долгосрок?»</div>
+      <p class="small muted">Считаем в «Расчёте» прямо во время разговора — называем вилку по трём моделям.</p>
+      <h3 style="font-size:.9rem;margin:.8rem 0 .3rem">3 · Оффер + закрытие на осмотр</h3>
+      <div class="say">«Смотрите, по вашей квартире получается примерно [X–Y] BYN в месяц против [база] на долгосроке. Точную цифру скажу после 15-минутного осмотра — приеду, посмотрю квартиру, посчитаю и оставлю расчёт. Вам удобнее завтра днём или вечером?»</div>
+      <h3 style="font-size:.9rem;margin:1rem 0 .4rem">Возражения</h3>
+      <details><summary>«Боюсь за квартиру — убьют её»</summary><div class="say">«Понимаю, это главный вопрос каждого собственника. У нас четыре уровня защиты: отбор гостей с депозитом, осмотр по чек-листу после каждого выезда, резерв на мелкий ремонт и договор, где всё это зафиксировано. Гость проводит в квартире меньше времени, чем постоянный жилец, а состояние мы проверяем после каждого выезда — не раз в год.»</div></details>
+      <details><summary>«У меня уже живёт жилец»</summary><div class="say">«Отлично, значит квартира рабочая. Я не предлагаю его выселять — просто посчитаю, сколько квартира может приносить в посуточном формате. Когда жилец съедет, у вас будет готовый расчёт и предложение на руках. Давайте я приеду, посмотрю?»</div></details>
+      <details><summary>«А налоги? Это законно?»</summary><div class="say">«Полностью. Мы работаем официально как ИП, с договором. По вашим налогам как собственника подскажу на осмотре — в большинстве случаев это стандартный подоходный с аренды, как и сейчас.»</div></details>
+      <details><summary>«Я подумаю»</summary><div class="say">«Конечно. Единственное — расчёт бесплатный и ни к чему не обязывает. Приеду, посчитаю, оставлю цифры — и думать будете уже над конкретным предложением, а не над идеей. Завтра днём или вечером?»</div></details>
+      <details><summary>«Сколько вы с этого имеете?»</summary><div class="say">«Честно: в модели управления — 20–25% выручки, за это мы делаем всё: реклама, гости, заселение, уборка, бельё, мелкий ремонт. В субаренде мы зарабатываем на разнице, но вам платим фикс выше рынка каждый месяц. Модель выбираете вы.»</div></details>
+      <div class="field-g" style="margin-top:1rem">
+        <label class="f" for="script-notes">Мои заметки по скрипту</label>
+        <textarea id="script-notes" rows="4" placeholder="Что сработало, какие формулировки заходят..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАСЧЁТ -->
+  <section class="view" id="v-calc">
+    <div class="vhead"><h2>Быстрый расчёт для собственника</h2><p class="hint">Для звонка: вводишь долгосрок — называешь вилку.</p></div>
+    <div class="panel">
+      <div class="grid3">
+        <div class="field-g"><label class="f" for="q-rooms">Комнат</label>
+          <select id="q-rooms"><option value="studio">Студия</option><option value="r1" selected>1</option><option value="r2">2</option><option value="r3">3</option></select></div>
+        <div class="field-g"><label class="f" for="q-seg">Класс</label>
+          <select id="q-seg"><option value="std">Обычный ЖК</option><option value="new" selected>Новый ЖК</option><option value="center">Центр</option></select></div>
+        <div class="field-g"><label class="f" for="q-lt">Долгосрок, BYN</label>
+          <input type="number" id="q-lt" value="850" min="0" step="50"></div>
+      </div>
+      <div class="grid3" style="margin-top:.4rem">
+        <div class="kpi"><b id="q-sub">—</b><span>субаренда фикс</span></div>
+        <div class="kpi"><b id="q-mgmt">—</b><span>управление 75–80%</span></div>
+        <div class="kpi"><b id="q-gar">—</b><span>гарантия + апсайд</span></div>
+      </div>
+      <p class="small muted" id="q-note" style="margin-top:.6rem"></p>
+    </div>
+  </section>
+
+  <!-- ДАННЫЕ -->
+  <section class="view" id="v-data">
+    <div class="vhead"><h2>Данные и бэкап</h2></div>
+    <div class="panel">
+      <p class="small muted" id="data-stats"></p>
+      <div class="row" style="margin-top:.8rem">
+        <button class="btn btn-a" onclick="App.exportJSON()">⬇ Экспорт JSON</button>
+        <label class="btn btn-g" style="cursor:pointer">⬆ Импорт JSON<input type="file" id="import-f" accept=".json" style="display:none"></label>
+      </div>
+      <p class="small muted" style="margin-top:1rem">
+        Правило до подключения Supabase: брони вносятся <b>только с этого устройства</b>, экспорт — каждый вечер.
+        Файл храните в облаке (не в этом браузере).
+      </p>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:.9rem;margin-bottom:.5rem">Регламент против внешнего овербукинга</h3>
+      <p class="small muted">Бронь принята → даты закрыты на ВСЕХ площадках (Авито, Суточно, Островок) → только потом гостю «подтверждено». Чек-пункт есть в каждой форме брони.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Диалог -->
+<dialog id="dlg">
+  <form method="dialog" class="dlg-h"><h3 id="dlg-t">—</h3><button class="iconbtn" value="cancel" aria-label="Закрыть">✕</button></form>
+  <div class="dlg-b" id="dlg-b"></div>
+  <div class="dlg-f">
+    <button class="btn btn-d btn-sm" id="dlg-del" style="visibility:hidden">Удалить</button>
+    <span></span>
+    <button class="btn btn-a" id="dlg-save">Сохранить</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   SUTON CRM — single-file, localStorage (этап 1 по ARCHITECTURE.md)
+   Схема версионирована: миграция на Supabase без потери данных.
+   ============================================================ */
+var App = (function () {
+  'use strict';
+
+  var LS_KEY = 'suton_crm_v1';
+  var SCHEMA = 1;
+
+  /* ---------- Состояние ---------- */
+  var db = load();
+  function blank() {
+    return { schema: SCHEMA, savedAt: null, lastExport: 0, lastChange: 0,
+      leads: [], objects: [], bookings: [], inspections: [], scriptNotes: '', theme: null };
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return blank();
+      var d = JSON.parse(raw);
+      var b = blank();
+      Object.keys(b).forEach(function (k) { if (d[k] === undefined) d[k] = b[k]; });
+      return d;
+    } catch (e) { console.error('load fail', e); return blank(); }
+  }
+  function save(changed) {
+    if (changed !== false) db.lastChange = Date.now();
+    db.savedAt = new Date().toISOString();
+    localStorage.setItem(LS_KEY, JSON.stringify(db));
+    backupBanner();
+  }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* ---------- Утилиты ---------- */
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmtD(iso) { if (!iso) return '—'; var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0].slice(2); }
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function toast(m) {
+    var t = $('#toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+  function fmtN(n) { return Math.round(n).toLocaleString('ru-RU'); }
+
+  /* ---------- Тема ---------- */
+  function applyTheme() {
+    var t = db.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', t);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', t === 'light' ? '#F0EDE4' : '#17132E');
+  }
+  $('#theme-t').addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    db.theme = cur === 'dark' ? 'light' : 'dark';
+    save(false); applyTheme();
+  });
+
+  /* ---------- Вкладки ---------- */
+  $('#tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.remove('on'); });
+    document.querySelectorAll('.view').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    $('#v-' + b.dataset.v).classList.add('on');
+    render();
+  });
+
+  /* ---------- Диалог-конструктор ---------- */
+  var dlg = $('#dlg'), dlgSave = $('#dlg-save'), dlgDel = $('#dlg-del');
+  function openDlg(title, bodyHTML, onSave, onDel) {
+    $('#dlg-t').textContent = title;
+    $('#dlg-b').innerHTML = bodyHTML;
+    dlgSave.onclick = function () { if (onSave() !== false) dlg.close(); };
+    dlgDel.style.visibility = onDel ? 'visible' : 'hidden';
+    dlgDel.onclick = onDel ? function () { if (confirm('Удалить безвозвратно?')) { onDel(); dlg.close(); } } : null;
+    dlg.showModal();
+  }
+  function fv(id) { var el = $('#' + id); return el ? el.value.trim() : ''; }
+  function fc(id) { var el = $('#' + id); return el ? el.checked : false; }
+
+  /* ============ ЛИДЫ (прозвон) ============ */
+  var LEAD_ST = {
+    novy: ['Новый', 'b-new'], nedozvon: ['Недозвон', 'b-mut'], perezvon: ['Перезвонить', 'b-warn'],
+    osmotr: ['Осмотр назначен', 'b-ok'], dogovor: ['Договор', 'b-ok'], otkaz: ['Отказ', 'b-bad']
+  };
+  function leadForm(id) {
+    var L = db.leads.find(function (x) { return x.id === id; }) || {};
+    openDlg(id ? 'Лид' : 'Новый лид',
+      '<div class="grid2">' +
+      '<div class="field-g"><label class="f">Имя</label><input id="f-name" value="' + esc(L.name) + '"></div>' +
+      '<div class="field-g"><label class="f">Телефон</label><input id="f-phone" value="' + esc(L.phone) + '"></div></div>' +
+      '<div class="field-g"><label class="f">Адрес / ЖК</label><input id="f-addr" value="' + esc(L.addr) + '"></div>' +
+      '<div class="grid2">' +
+      '<div class="field-g"><label class="f">Статус</label><select id="f-st">' +
+      Object.keys(LEAD_ST).map(function (k) { return '<option value="' + k + '"' + (L.status === k ? ' selected' : '') + '>' + LEAD_ST[k][0] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field-g"><label class="f">Следующее касание</label><input type="date" id="f-next" value="' + esc(L.next) + '"></div></div>' +
+      '<div class="field-g"><label class="f">Источник</label><input id="f-src" value="' + esc(L.src) + '" placeholder="Куфар, Онлайнер, рекомендация..."></div>' +
+      '<div class="field-g"><label class="f">Заметки</label><textarea id="f-note" rows="3">' + esc(L.note) + '</textarea></div>',
+      function () {
+        if (!fv('f-name') && !fv('f-phone')) { toast('Нужно имя или телефон'); return false; }
+        var o = { id: L.id || uid(), created: L.created || todayISO(), name: fv('f-name'), phone: fv('f-phone'),
+          addr: fv('f-addr'), status: fv('f-st'), next: fv('f-next'), src: fv('f-src'), note: fv('f-note') };
+        if (L.id) db.leads = db.leads.map(function (x) { return x.id === L.id ? o : x; });
+        else db.leads.unshift(o);
+        save(); render(); toast('Сохранено');
+      },
+      L.id ? function () { db.leads = db.leads.filter(function (x) { return x.id !== L.id; }); save(); render(); } : null);
+  }
+  function renderLeads() {
+    var t = todayISO();
+    var kp = { total: db.leads.length, due: 0, osmotr: 0, dogovor: 0 };
+    db.leads.forEach(function (L) {
+      if (L.next && L.next <= t && L.status !== 'dogovor' && L.status !== 'otkaz') kp.due++;
+      if (L.status === 'osmotr') kp.osmotr++;
+      if (L.status === 'dogovor') kp.dogovor++;
+    });
+    $('#calls-kpis').innerHTML =
+      '<div class="kpi"><b>' + kp.total + '</b><span>лидов в базе</span></div>' +
+      '<div class="kpi"><b>' + kp.due + '</b><span>звонить сегодня</span></div>' +
+      '<div class="kpi"><b>' + kp.osmotr + '</b><span>осмотров назначено</span></div>' +
+      '<div class="kpi"><b>' + kp.dogovor + '</b><span>договоров</span></div>';
+    var sorted = db.leads.slice().sort(function (a, b) {
+      var ad = a.next && a.next <= t ? 0 : 1, bd = b.next && b.next <= t ? 0 : 1;
+      if (ad !== bd) return ad - bd;
+      return (a.next || '9999') < (b.next || '9999') ? -1 : 1;
+    });
+    $('#leads-list').innerHTML = sorted.length ? sorted.map(function (L) {
+      var st = LEAD_ST[L.status] || LEAD_ST.novy;
+      var due = L.next && L.next <= t && L.status !== 'dogovor' && L.status !== 'otkaz';
+      return '<div class="item"><div class="t"><b>' + esc(L.name || 'Без имени') + '</b>' +
+        '<span class="badge ' + st[1] + '">' + st[0] + '</span></div>' +
+        '<div class="sub">' + (L.phone ? '<a href="tel:' + esc(L.phone) + '">' + esc(L.phone) + '</a> · ' : '') + esc(L.addr || '') +
+        (L.next ? ' · касание: <span class="' + (due ? 'due' : '') + '">' + fmtD(L.next) + '</span>' : '') +
+        (L.src ? ' · ' + esc(L.src) : '') + '</div>' +
+        (L.note ? '<div class="note">' + esc(L.note) + '</div>' : '') +
+        '<div class="act">' +
+        (L.phone ? '<a class="btn btn-a btn-sm" href="tel:' + esc(L.phone) + '">Позвонить</a>' : '') +
+        '<button class="btn btn-g btn-sm" onclick="App.leadForm(\'' + L.id + '\')">Открыть</button></div></div>';
+    }).join('') : '<div class="empty">Пока пусто. Жми «+ Лид» — и в бой.</div>';
+  }
+
+  /* ============ ОБЪЕКТЫ ============ */
+  var MODELS = { sub: 'Субаренда', mgmt: 'Управление 75–80%', gar: 'Гарантия + апсайд' };
+  function objForm(id) {
+    var O = db.objects.find(function (x) { return x.id === id; }) || {};
+    openDlg(id ? 'Объект' : 'Новый объект',
+      '<div class="field-g"><label class="f">Название (короткое, для шахматки)</label><input id="f-name" value="' + esc(O.name) + '" placeholder="Пример: Маяк-1к"></div>' +
+      '<div class="field-g"><label class="f">Адрес</label><input id="f-addr" value="' + esc(O.addr) + '"></div>' +
+      '<div class="grid3">' +
+      '<div class="field-g"><label class="f">Комнат</label><select id="f-rooms">' +
+      ['studio', 'r1', 'r2', 'r3'].map(function (r, i) { return '<option value="' + r + '"' + (O.rooms === r ? ' selected' : '') + '>' + ['Студия', '1', '2', '3'][i] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field-g"><label class="f">Модель</label><select id="f-model">' +
+      Object.keys(MODELS).map(function (k) { return '<option value="' + k + '"' + (O.model === k ? ' selected' : '') + '>' + MODELS[k] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field-g"><label class="f">BYN/ночь</label><input type="number" id="f-rate" value="' + (O.rate || '') + '"></div></div>' +
+      '<div class="grid2">' +
+      '<div class="field-g"><label class="f">Собственник</label><input id="f-owner" value="' + esc(O.owner) + '"></div>' +
+      '<div class="field-g"><label class="f">Телефон собственника</label><input id="f-ophone" value="' + esc(O.ophone) + '"></div></div>' +
+      '<div class="field-g"><label class="f">Заметки (ключи, wi-fi, парковка...)</label><textarea id="f-note" rows="3">' + esc(O.note) + '</textarea></div>' +
+      '<div class="row"><label class="row" style="gap:.45rem"><input type="checkbox" id="f-active"' + (O.active !== false ? ' checked' : '') + '> Активен (принимает брони)</label></div>',
+      function () {
+        if (!fv('f-name')) { toast('Название обязательно'); return false; }
+        var o = { id: O.id || uid(), name: fv('f-name'), addr: fv('f-addr'), rooms: fv('f-rooms'), model: fv('f-model'),
+          rate: +fv('f-rate') || 0, owner: fv('f-owner'), ophone: fv('f-ophone'), note: fv('f-note'), active: fc('f-active') };
+        if (O.id) db.objects = db.objects.map(function (x) { return x.id === O.id ? o : x; });
+        else db.objects.push(o);
+        save(); render(); toast('Сохранено');
+      },
+      O.id ? function () {
+        if (db.bookings.some(function (b) { return b.objId === O.id; })) { toast('Сначала удалите брони объекта'); return; }
+        db.objects = db.objects.filter(function (x) { return x.id !== O.id; }); save(); render();
+      } : null);
+  }
+  function renderObjects() {
+    $('#obj-list').innerHTML = db.objects.length ? db.objects.map(function (O) {
+      var cnt = db.bookings.filter(function (b) { return b.objId === O.id && b.status !== 'cancel'; }).length;
+      return '<div class="item"><div class="t"><b>' + esc(O.name) + '</b>' +
+        '<span class="badge ' + (O.active !== false ? 'b-ok' : 'b-mut') + '">' + (O.active !== false ? 'активен' : 'пауза') + '</span></div>' +
+        '<div class="sub">' + esc(O.addr || '') + ' · ' + (MODELS[O.model] || '') + (O.rate ? ' · ' + O.rate + ' BYN/ночь' : '') + ' · броней: ' + cnt + '</div>' +
+        (O.owner ? '<div class="sub">Собственник: ' + esc(O.owner) + (O.ophone ? ' · <a href="tel:' + esc(O.ophone) + '">' + esc(O.ophone) + '</a>' : '') + '</div>' : '') +
+        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.objForm(\'' + O.id + '\')">Открыть</button>' +
+        '<button class="btn btn-g btn-sm" onclick="App.bookForm(null,\'' + O.id + '\')">+ Бронь</button></div></div>';
+    }).join('') : '<div class="empty">Объектов пока нет. Первый подписанный договор — и он появится здесь.</div>';
+  }
+
+  /* ============ БРОНИ ============ */
+  var BOOK_ST = { conf: ['Подтверждена', 'b-warn'], in: ['Заселён', 'b-ok'], out: ['Выехал', 'b-mut'], cancel: ['Отменена', 'b-bad'] };
+  /* Пересечение интервалов [checkin, checkout): back-to-back в один день — ОК */
+  function overlaps(aIn, aOut, bIn, bOut) { return aIn < bOut && bIn < aOut; }
+  function conflict(objId, cin, cout, exceptId) {
+    return db.bookings.find(function (b) {
+      return b.objId === objId && b.id !== exceptId && b.status !== 'cancel' && overlaps(cin, cout, b.checkin, b.checkout);
+    });
+  }
+  function bookForm(id, presetObj) {
+    var B = db.bookings.find(function (x) { return x.id === id; }) || {};
+    if (!db.objects.length) { toast('Сначала добавьте объект'); return; }
+    openDlg(id ? 'Бронь' : 'Новая бронь',
+      '<div class="field-g"><label class="f">Объект</label><select id="f-obj">' +
+      db.objects.map(function (o) { return '<option value="' + o.id + '"' + ((B.objId || presetObj) === o.id ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="grid2">' +
+      '<div class="field-g"><label class="f">Заезд</label><input type="date" id="f-in" value="' + esc(B.checkin) + '"></div>' +
+      '<div class="field-g"><label class="f">Выезд</label><input type="date" id="f-out" value="' + esc(B.checkout) + '"></div></div>' +
+      '<div class="grid2">' +
+      '<div class="field-g"><label class="f">Гость</label><input id="f-guest" value="' + esc(B.guest) + '"></div>' +
+      '<div class="field-g"><label class="f">Телефон</label><input id="f-phone" value="' + esc(B.phone) + '"></div></div>' +
+      '<div class="grid3">' +
+      '<div class="field-g"><label class="f">Сумма, BYN</label><input type="number" id="f-total" value="' + (B.total || '') + '"></div>' +
+      '<div class="field-g"><label class="f">Депозит, BYN</label><input type="number" id="f-dep" value="' + (B.deposit || '') + '"></div>' +
+      '<div class="field-g"><label class="f">Источник</label><select id="f-src">' +
+      ['Прямая', 'Авито', 'Суточно', 'Островок', 'Сайт', 'Другое'].map(function (s) { return '<option' + (B.src === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="field-g"><label class="f">Статус</label><select id="f-st">' +
+      Object.keys(BOOK_ST).map(function (k) { return '<option value="' + k + '"' + (B.status === k ? ' selected' : '') + '>' + BOOK_ST[k][0] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field-g"><label class="f">Заметка</label><textarea id="f-note" rows="2">' + esc(B.note) + '</textarea></div>' +
+      '<div class="banner" style="margin:0"><label class="row" style="gap:.5rem"><input type="checkbox" id="f-closed"' + (B.platformsClosed ? ' checked' : '') + '> Даты закрыты на всех внешних площадках (Авито/Суточно/Островок)</label></div>',
+      function () {
+        var cin = fv('f-in'), cout = fv('f-out');
+        if (!cin || !cout) { toast('Укажите даты'); return false; }
+        if (cout <= cin) { toast('Выезд должен быть позже заезда'); return false; }
+        var c = conflict(fv('f-obj'), cin, cout, B.id);
+        if (c && fv('f-st') !== 'cancel') {
+          toast('⛔ ОВЕРБУКИНГ: пересекается с бронью ' + fmtD(c.checkin) + '–' + fmtD(c.checkout) + ' (' + (c.guest || 'гость') + ')');
+          return false;
+        }
+        if (!fc('f-closed') && fv('f-st') !== 'cancel' &&
+            !confirm('Даты НЕ закрыты на внешних площадках. Это риск двойного заселения.\n\nСохранить всё равно?')) return false;
+        var o = { id: B.id || uid(), objId: fv('f-obj'), checkin: cin, checkout: cout, guest: fv('f-guest'),
+          phone: fv('f-phone'), total: +fv('f-total') || 0, deposit: +fv('f-dep') || 0, src: fv('f-src'),
+          status: fv('f-st'), note: fv('f-note'), platformsClosed: fc('f-closed'), created: B.created || todayISO() };
+        if (B.id) db.bookings = db.bookings.map(function (x) { return x.id === B.id ? o : x; });
+        else db.bookings.push(o);
+        save(); render(); toast('Бронь сохранена');
+      },
+      B.id ? function () { db.bookings = db.bookings.filter(function (x) { return x.id !== B.id; }); save(); render(); } : null);
+  }
+  function renderBookings() {
+    var sorted = db.bookings.slice().sort(function (a, b) { return a.checkin < b.checkin ? 1 : -1; });
+    $('#book-list').innerHTML = sorted.length ? sorted.map(function (B) {
+      var O = db.objects.find(function (o) { return o.id === B.objId; }) || {};
+      var st = BOOK_ST[B.status] || BOOK_ST.conf;
+      return '<div class="item"><div class="t"><b>' + fmtD(B.checkin) + ' → ' + fmtD(B.checkout) + ' · ' + esc(O.name || '?') + '</b>' +
+        '<span class="badge ' + st[1] + '">' + st[0] + '</span></div>' +
+        '<div class="sub">' + esc(B.guest || 'Гость') + (B.phone ? ' · <a href="tel:' + esc(B.phone) + '">' + esc(B.phone) + '</a>' : '') +
+        (B.total ? ' · ' + fmtN(B.total) + ' BYN' : '') + ' · ' + esc(B.src || '') +
+        (B.platformsClosed ? '' : ' · <span class="due">⚠ площадки не закрыты</span>') + '</div>' +
+        (B.note ? '<div class="note">' + esc(B.note) + '</div>' : '') +
+        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.bookForm(\'' + B.id + '\')">Открыть</button></div></div>';
+    }).join('') : '<div class="empty">Броней нет. Появится объект — появятся и они.</div>';
+  }
+
+  /* ============ ШАХМАТКА ============ */
+  var chessOffset = 0; /* смещение месяцев от текущего */
+  function chessNav(d) { chessOffset = d === 0 ? 0 : chessOffset + d; renderChess(); }
+  function renderChess() {
+    var now = new Date(); var base = new Date(now.getFullYear(), now.getMonth() + chessOffset, 1);
+    var y = base.getFullYear(), m = base.getMonth();
+    var days = new Date(y, m + 1, 0).getDate();
+    var monthName = base.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+    $('#chess-title').textContent = 'Шахматка · ' + monthName;
+    if (!db.objects.length) { $('#chess').innerHTML = '<div class="empty">Добавьте первый объект — шахматка оживёт.</div>'; return; }
+    var tIso = todayISO();
+    var head = '<tr><th style="text-align:left;padding-left:.55rem">Объект</th>';
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(y, m, d); var wd = dt.getDay();
+      head += '<th class="' + (wd === 0 || wd === 6 ? 'wknd' : '') + '">' + d + '</th>';
+    }
+    head += '</tr>';
+    var rows = db.objects.map(function (O) {
+      var r = '<tr><td class="obj" title="' + esc(O.addr || '') + '">' + esc(O.name) + '</td>';
+      for (var d = 1; d <= days; d++) {
+        var iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        /* ночь d→d+1 занята, если checkin <= d < checkout */
+        var bk = db.bookings.find(function (b) {
+          return b.objId === O.id && b.status !== 'cancel' && b.checkin <= iso && iso < b.checkout;
+        });
+        var cls = [];
+        if (iso === tIso) cls.push('today');
+        if (iso < tIso) cls.push('past');
+        if (bk) {
+          cls.push('bk');
+          if (bk.status === 'in') cls.push('in');
+          if (bk.checkin === iso) cls.push('st');
+          var nxt = new Date(y, m, d + 1);
+          var nIso = nxt.getFullYear() + '-' + String(nxt.getMonth() + 1).padStart(2, '0') + '-' + String(nxt.getDate()).padStart(2, '0');
+          if (bk.checkout === nIso) cls.push('en');
+          r += '<td class="' + cls.join(' ') + '" title="' + esc((bk.guest || 'Гость') + ' ' + fmtD(bk.checkin) + '–' + fmtD(bk.checkout)) + '" onclick="App.bookForm(\'' + bk.id + '\')"></td>';
+        } else {
+          r += '<td class="' + cls.join(' ') + '"></td>';
+        }
+      }
+      return r + '</tr>';
+    }).join('');
+    $('#chess').innerHTML = '<table class="chess">' + head + rows + '</table>';
+  }
+
+  /* ============ ОСМОТРЫ ============ */
+  var CHECK_ITEMS = ['Ключи на месте / замок исправен', 'Мебель и техника без повреждений', 'Сантехника: краны, слив, стыки — сухо',
+    'Посуда и комплектация по списку', 'Нет запахов (курение/животные)', 'Бельё и полотенца собраны', 'Расходники пополнены', 'Фото состояния сделаны'];
+  function inspForm(id) {
+    var I = db.inspections.find(function (x) { return x.id === id; }) || {};
+    if (!db.objects.length) { toast('Сначала добавьте объект'); return; }
+    var checks = I.checks || CHECK_ITEMS.map(function () { return false; });
+    openDlg(id ? 'Осмотр' : 'Новый осмотр',
+      '<div class="grid2">' +
+      '<div class="field-g"><label class="f">Объект</label><select id="f-obj">' +
+      db.objects.map(function (o) { return '<option value="' + o.id + '"' + (I.objId === o.id ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field-g"><label class="f">Дата</label><input type="date" id="f-date" value="' + (I.date || todayISO()) + '"></div></div>' +
+      '<div class="field-g"><label class="f">Чек-лист</label>' +
+      CHECK_ITEMS.map(function (c, i) {
+        return '<label class="chk"><input type="checkbox" class="f-chk" data-i="' + i + '"' + (checks[i] ? ' checked' : '') + '> ' + c + '</label>';
+      }).join('') + '</div>' +
+      '<div class="field-g"><label class="f">Проблемы / что чинить</label><textarea id="f-note" rows="2">' + esc(I.note) + '</textarea></div>',
+      function () {
+        var cs = Array.prototype.map.call(document.querySelectorAll('.f-chk'), function (c) { return c.checked; });
+        var o = { id: I.id || uid(), objId: fv('f-obj'), date: fv('f-date'), checks: cs, note: fv('f-note') };
+        if (I.id) db.inspections = db.inspections.map(function (x) { return x.id === I.id ? o : x; });
+        else db.inspections.unshift(o);
+        save(); render(); toast('Осмотр сохранён');
+      },
+      I.id ? function () { db.inspections = db.inspections.filter(function (x) { return x.id !== I.id; }); save(); render(); } : null);
+  }
+  function renderInspections() {
+    $('#insp-list').innerHTML = db.inspections.length ? db.inspections.map(function (I) {
+      var O = db.objects.find(function (o) { return o.id === I.objId; }) || {};
+      var done = (I.checks || []).filter(Boolean).length, all = CHECK_ITEMS.length;
+      var ok = done === all && !I.note;
+      return '<div class="item"><div class="t"><b>' + fmtD(I.date) + ' · ' + esc(O.name || '?') + '</b>' +
+        '<span class="badge ' + (ok ? 'b-ok' : 'b-warn') + '">' + done + '/' + all + (I.note ? ' · есть проблемы' : '') + '</span></div>' +
+        (I.note ? '<div class="note">' + esc(I.note) + '</div>' : '') +
+        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.inspForm(\'' + I.id + '\')">Открыть</button></div></div>';
+    }).join('') : '<div class="empty">После первого выезда гостя — сюда.</div>';
+  }
+
+  /* ============ РАСЧЁТ (как на сайте) ============ */
+  var MARKET = { nightly: { studio: 85, r1: 100, r2: 130, r3: 170 }, segment: { std: 1, new: 1.15, center: 1.35 },
+    subrentPremium: 1.15, shareLo: .75, shareHi: .8, upside: .4, days: 30.4, occ: .78 };
+  function quickCalc() {
+    var lt = +fv('q-lt') || 0;
+    var gross = MARKET.nightly[fv('q-rooms')] * MARKET.segment[fv('q-seg')] * MARKET.days * MARKET.occ;
+    var lo = gross * MARKET.shareLo, hi = gross * MARKET.shareHi, mid = (lo + hi) / 2;
+    $('#q-sub').textContent = fmtN(lt * MARKET.subrentPremium);
+    $('#q-mgmt').textContent = fmtN(lo) + '–' + fmtN(hi);
+    $('#q-gar').textContent = fmtN(lt + Math.max(0, mid - lt) * MARKET.upside);
+    $('#q-note').textContent = 'При загрузке ' + Math.round(MARKET.occ * 100) + '% и выручке ~' + fmtN(gross) + ' BYN/мес. Все цифры — BYN в месяц собственнику.';
+  }
+  ['q-rooms', 'q-seg', 'q-lt'].forEach(function (id) { document.getElementById(id).addEventListener('input', quickCalc); });
+
+  /* ============ ЭКСПОРТ / ИМПОРТ ============ */
+  function exportJSON() {
+    db.lastExport = Date.now(); save(false);
+    var blob = new Blob([JSON.stringify(db, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'suton-crm-' + todayISO() + '.json';
+    a.click(); URL.revokeObjectURL(a.href);
+    backupBanner(); renderData(); toast('Бэкап скачан — убери его в облако');
+  }
+  $('#import-f').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var d = JSON.parse(r.result);
+        if (!d || typeof d !== 'object' || !Array.isArray(d.leads)) throw new Error('не похоже на бэкап Suton');
+        if (!confirm('Импорт заменит текущие данные (' + db.leads.length + ' лидов, ' + db.bookings.length + ' броней) на данные из файла (' +
+          (d.leads || []).length + ' лидов, ' + (d.bookings || []).length + ' броней). Продолжить?')) return;
+        var b = blank();
+        Object.keys(b).forEach(function (k) { if (d[k] === undefined) d[k] = b[k]; });
+        db = d; save(); applyTheme(); render(); toast('Импорт выполнен');
+      } catch (e) { alert('Файл не читается: ' + e.message); }
+    };
+    r.readAsText(f); this.value = '';
+  });
+  function backupBanner() {
+    var need = db.lastChange && db.lastChange > (db.lastExport || 0) && (Date.now() - (db.lastExport || 0)) > 24 * 3600 * 1000 &&
+      (db.leads.length || db.bookings.length || db.objects.length);
+    $('#backup-banner').style.display = need ? 'flex' : 'none';
+  }
+  function renderData() {
+    $('#data-stats').innerHTML = 'Лидов: <b>' + db.leads.length + '</b> · Объектов: <b>' + db.objects.length + '</b> · Броней: <b>' +
+      db.bookings.length + '</b> · Осмотров: <b>' + db.inspections.length + '</b><br>Последний бэкап: <b>' +
+      (db.lastExport ? new Date(db.lastExport).toLocaleString('ru-RU') : 'ещё не делался') + '</b>';
+  }
+
+  /* ============ Заметки скрипта ============ */
+  var sn = $('#script-notes');
+  sn.value = db.scriptNotes || '';
+  sn.addEventListener('change', function () { db.scriptNotes = sn.value; save(false); toast('Заметки сохранены'); });
+
+  /* ============ Рендер и запуск ============ */
+  function render() { renderLeads(); renderObjects(); renderBookings(); renderChess(); renderInspections(); renderData(); backupBanner(); }
+  applyTheme(); render(); quickCalc();
+  $('#backup-t').addEventListener('click', exportJSON);
+  setInterval(backupBanner, 10 * 60 * 1000);
+
+  /* PWA */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+
+  return { leadForm: leadForm, objForm: objForm, bookForm: bookForm, inspForm: inspForm,
+    chessNav: chessNav, exportJSON: exportJSON };
+})();
+</script>
+</body>
+</html>
