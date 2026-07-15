@@ -1,7 +1,8 @@
 # SUTON — suton.by
 
 Сайт + CRM минского оператора посуточной аренды квартир.
-Статика, ноль зависимостей, ноль расходов на хостинг. Архитектура — [ARCHITECTURE.md](ARCHITECTURE.md), журнал решений — [NOTES.md](NOTES.md).
+Статика, ноль зависимостей, ноль расходов на хостинг. Прод: `bringor-crl/suton` → GitHub Pages → suton.by.
+Документы: архитектура — [ARCHITECTURE.md](ARCHITECTURE.md) · приёмка — [AUDIT.md](AUDIT.md) · запуск — [LAUNCH.md](LAUNCH.md) · маркетинг — [MARKETING.md](MARKETING.md) · передача — [HANDOFF.md](HANDOFF.md) · журнал — [NOTES.md](NOTES.md).
 
 ## Структура
 
@@ -25,8 +26,12 @@ python -m http.server 8035 --directory C:/Suton
 ## Деплой (GitHub Pages)
 
 ```bash
-git push origin main          # репо bringor-crl/suton, Pages: main / root
+git push origin main          # репо bringor-crl/suton, Pages: main / root → пересборка сама за 1–2 мин
 ```
+
+**Откат одной командой:** `git revert HEAD --no-edit && git push` (вернёт предыдущую версию прода).
+**Аналитика:** Яндекс.Метрика в `assets/js/main.js` — вписать номер счётчика в `YM_ID` (сейчас 0 = выкл). Цели: `tel_click`, `tg_click`, `calc_use`, `zayavka_click` (см. MARKETING.md).
+**PIN кабинета:** `/crm/` при первом входе просит задать PIN (клиентская шторка от случайных глаз, не безопасность). Сменить — вкладка «Данные» → «Сменить PIN».
 
 Кастомный домен: файл `CNAME` уже в репо. DNS у регистратора (hoster.by):
 - `A` @ → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
