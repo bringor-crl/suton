@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Suton — флаер А5 для расклейки</title>
+<!--
+  ПЕЧАТЬ PDF (из C:\Suton):
+    цвет:  chrome --headless --print-to-pdf=marketing/flyer-a5.pdf --no-pdf-header-footer marketing/flyer-a5.html
+    ч/б:   chrome --headless --print-to-pdf=marketing/flyer-a5-bw.pdf --no-pdf-header-footer "marketing/flyer-a5.html?bw=1"
+  ТЕЛЕФОН меняется в одной строке ниже (PHONE).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { width: 148mm; height: 210mm; }
+  body { font-family: 'Manrope', sans-serif; color: #17132E; background: #F0EDE4; display: flex; flex-direction: column; }
+
+  .hero { background: #17132E; color: #F0EDE4; padding: 11mm 11mm 9mm; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; right: -18mm; top: -18mm; width: 46mm; height: 46mm; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,.30), transparent 65%); }
+  .brand { font-family: 'Unbounded', sans-serif; font-size: 11pt; letter-spacing: .08em; font-weight: 600; margin-bottom: 6mm; }
+  .brand span { color: #F5A623; }
+  h1 { font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19pt; line-height: 1.22; position: relative; z-index: 1; }
+  h1 em { font-style: normal; color: #F5A623; }
+  .hero p { margin-top: 4mm; font-size: 10.5pt; color: rgba(240,237,228,.82); max-width: 108mm; position: relative; z-index: 1; }
+
+  .body { flex: 1; padding: 8mm 11mm 6mm; display: flex; flex-direction: column; }
+  .benefit { display: flex; gap: 4mm; align-items: flex-start; padding: 3.2mm 0; border-bottom: 1px solid rgba(23,19,46,.14); }
+  .benefit:last-of-type { border-bottom: 0; }
+  .benefit b.num { font-family: 'Unbounded', sans-serif; color: #8F5B00; font-size: 10pt; line-height: 1.5; flex: 0 0 8mm; }
+  .benefit div { font-size: 10.5pt; line-height: 1.45; }
+  .benefit div b { font-weight: 800; }
+
+  .cta { margin-top: auto; display: flex; gap: 6mm; align-items: center; background: #FFFFFF; border: 1.2mm solid #17132E;
+    border-radius: 5mm; padding: 5mm 6mm; }
+  .cta img { width: 30mm; height: 30mm; display: block; }
+  .cta .txt { flex: 1; }
+  .cta .scan { font-weight: 800; font-size: 10.5pt; margin-bottom: 1.5mm; }
+  .cta .sub { font-size: 9pt; color: rgba(23,19,46,.72); }
+  .phone { font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 13.5pt; margin-top: 2.5mm; letter-spacing: .01em; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 0 11mm 7mm; font-size: 9pt; font-weight: 700; color: rgba(23,19,46,.75); }
+  .foot .site { font-family: 'Unbounded', sans-serif; color: #17132E; }
+
+  /* Ч/б версия (?bw=1): чистый чёрный, без заливок — дёшево в печати */
+  body.bw { background: #FFFFFF; color: #000; }
+  body.bw .hero { background: #FFFFFF; color: #000; border-bottom: 1mm solid #000; }
+  body.bw .hero::after { display: none; }
+  body.bw .brand span, body.bw h1 em { color: #000; }
+  body.bw .hero p { color: #333; }
+  body.bw .benefit b.num { color: #000; }
+  body.bw .benefit { border-color: #ccc; }
+  body.bw .cta { border-color: #000; }
+  body.bw .cta .sub, body.bw .foot { color: #333; }
+  body.bw .foot .site { color: #000; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="brand">SUT<span>ON</span></div>
+    <h1>Квартира простаивает?<br>Долгосрок приносит <em>меньше, чем может</em>.</h1>
+    <p>Suton берёт квартиры в этом доме в посуточную работу: субаренда, управление или гарантия дохода — по договору.</p>
+  </div>
+
+  <div class="body">
+    <div class="benefit"><b class="num">01</b>
+      <div><b>Доход выше долгосрочной аренды</b> — целевой уровень +30–60%. Посчитайте по своей квартире за 30 секунд по QR-коду.</div>
+    </div>
+    <div class="benefit"><b class="num">02</b>
+      <div><b>Ноль хлопот.</b> Гости, уборка, бельё, заселение, реклама — на нас. Вам — выплаты в оговорённую дату и отчёт каждый месяц.</div>
+    </div>
+    <div class="benefit"><b class="num">03</b>
+      <div><b>Квартира под защитой:</b> договор, депозиты гостей, осмотр по чек-листу после каждого выезда и резерв на мелкий ремонт.</div>
+    </div>
+
+    <div class="cta">
+      <img src="qr-sdat-raskleyka.svg" alt="QR: калькулятор дохода">
+      <div class="txt">
+        <div class="scan">Наведите камеру — калькулятор дохода вашей квартиры</div>
+        <div class="sub">Бесплатный осмотр и расчёт. Telegram: @suton_by</div>
+        <div class="phone" id="phone">+375 (29) 000-00-00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Посуточная аренда · Минск</span>
+    <span class="site">suton.by/sdat</span>
+  </div>
+
+<script>
+  var PHONE = '+375 (29) 000-00-00'; /* ← заменить на боевой номер */
+  document.getElementById('phone').textContent = PHONE;
+  if (location.search.indexOf('bw=1') !== -1) document.body.classList.add('bw');
+</script>
+</body>
+</html>

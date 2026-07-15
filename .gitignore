@@ -1,3 +1,6 @@
 Thumbs.db
 .DS_Store
 *.log
+
+# marketing PDF-превью не коммитим как исходник правды — но флаеры и QR нужны в репо для печати
+marketing/_preview-*.png

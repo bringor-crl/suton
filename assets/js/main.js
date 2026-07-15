@@ -55,4 +55,45 @@
   /* Год в футере */
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
+
+  /* ── Яндекс.Метрика ──────────────────────────────────────────
+     YM_ID = номер счётчика. 0 = выключено (код не грузится).
+     Создать счётчик: metrika.yandex.ru → «Добавить счётчик» → suton.by,
+     вебвизор ВКЛ → вставить номер сюда. Цели создать в интерфейсе
+     Метрики с типом «JavaScript-событие» и идентификаторами:
+     tel_click · tg_click · calc_use · zayavka_click            */
+  var YM_ID = 0;
+  if (YM_ID) {
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  }
+  function goal(name) { if (YM_ID && typeof ym === 'function') ym(YM_ID, 'reachGoal', name); }
+
+  /* Цели: клики по телефону и Telegram (вся страница) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) goal('tel_click');
+    else if (a.hasAttribute('data-tg') || href.indexOf('t.me/') !== -1) {
+      goal('tg_click');
+      if (a.closest('#zayavka')) goal('zayavka_click');
+    }
+  });
+
+  /* Цель: калькулятор реально использован (первое движение контролов) */
+  var calcBox = document.getElementById('calc');
+  if (calcBox) {
+    var calcFired = false;
+    calcBox.addEventListener('input', function () {
+      if (!calcFired) { calcFired = true; goal('calc_use'); }
+    });
+    calcBox.addEventListener('click', function (e) {
+      if (!calcFired && e.target.closest('.seg button')) { calcFired = true; goal('calc_use'); }
+    });
+  }
 })();
