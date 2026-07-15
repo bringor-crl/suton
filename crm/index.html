@@ -12,20 +12,22 @@
 <link rel="apple-touch-icon" href="/assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet" crossorigin>
 <style>
 /* ============ SUTON CRM — стили ============ */
 :root {
   --night: #241E45; --midnight: #17132E; --amber: #F5A623; --amber-h: #FFB640; --ivory: #F0EDE4;
   --bg: #17132E; --surface: #241E45; --surface-2: #2C2555; --text: #F0EDE4;
-  --muted: rgba(240,237,228,.62); --faint: rgba(240,237,228,.36); --line: rgba(240,237,228,.11);
-  --ok: #4CC38A; --warn: #F5A623; --bad: #E5534B;
+  --muted: rgba(240,237,228,.62); --faint: rgba(240,237,228,.55); --line: rgba(240,237,228,.11);
+  --ok: #4CC38A; --warn: #F5A623; --bad: #F26B62;
+  --amber-ink: var(--amber); /* янтарь-текст: на тёмной = янтарь, на светлой — чернильный (WCAG) */
   --font-d: 'Unbounded', system-ui, sans-serif; --font-b: 'Manrope', system-ui, sans-serif;
   --r: 14px; --r-s: 9px;
 }
 [data-theme="light"] {
   --bg: #F0EDE4; --surface: #FAF8F1; --surface-2: #FFFFFF; --text: #17132E;
-  --muted: rgba(23,19,46,.64); --faint: rgba(23,19,46,.4); --line: rgba(23,19,46,.13);
+  --muted: rgba(23,19,46,.64); --faint: rgba(23,19,46,.62); --line: rgba(23,19,46,.13);
+  --amber-ink: #8F5B00; --ok: #1B7A4E; --bad: #C03B33;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -33,25 +35,25 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:
 ::selection{background:var(--amber);color:#17132E}
 button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-s);padding:.55rem .7rem;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:0;border-color:transparent}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber-ink);outline-offset:0;border-color:transparent}
 input[type="checkbox"]{width:auto;accent-color:var(--amber);transform:scale(1.15)}
 h1,h2,h3{font-family:var(--font-d);font-weight:500;line-height:1.2}
-a{color:var(--amber)}
+a{color:var(--amber-ink)}
 
 /* Топбар */
 .top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem}
 .top img{width:28px;height:28px}
 .top b{font-family:var(--font-d);font-size:.95rem;letter-spacing:.05em}
-.top b span{color:var(--amber)}
+.top b span{color:var(--amber-ink)}
 .top .sp{flex:1}
 .iconbtn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);transition:border-color .2s}
 .iconbtn:hover{border-color:var(--amber)}
 
 /* Навигация-вкладки */
 .tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{flex:1 0 auto;min-width:64px;padding:.55rem .5rem .5rem;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700;color:var(--faint);letter-spacing:.02em}
+.tabs button{flex:1 0 auto;min-width:64px;padding:.55rem .5rem .5rem;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .tabs button svg{width:20px;height:20px}
-.tabs button.on{color:var(--amber)}
+.tabs button.on{color:var(--amber-ink)}
 @media(min-width:900px){
   body{padding-bottom:0;padding-left:196px}
   .tabs{top:0;bottom:auto;left:0;right:auto;width:196px;height:100vh;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding-top:64px}
@@ -84,7 +86,7 @@ label.f{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text
 .btn-g{border:1.5px solid var(--line)}
 .btn-g:hover{border-color:var(--amber);color:var(--amber)}
 .btn-d{border:1.5px solid transparent;color:var(--bad)}
-.btn-sm{padding:.4rem .75rem;font-size:.78rem}
+.btn-sm{padding:.4rem .85rem;font-size:.78rem;min-height:44px}
 
 .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1rem;margin-bottom:.6rem}
 .item .t{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap}
@@ -94,9 +96,9 @@ label.f{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text
 .item .act{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}
 
 .badge{display:inline-block;padding:.18rem .6rem;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.b-new{background:rgba(245,166,35,.16);color:var(--amber)}
+.b-new{background:rgba(245,166,35,.16);color:var(--amber-ink)}
 .b-ok{background:rgba(76,195,138,.16);color:var(--ok)}
-.b-warn{background:rgba(245,166,35,.16);color:var(--amber)}
+.b-warn{background:rgba(245,166,35,.16);color:var(--amber-ink)}
 .b-bad{background:rgba(229,83,75,.14);color:var(--bad)}
 .b-mut{background:var(--line);color:var(--muted)}
 .due{color:var(--bad);font-weight:800}
@@ -105,8 +107,9 @@ label.f{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text
 .chess-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 table.chess{border-collapse:collapse;font-size:.72rem;min-width:100%}
 .chess th,.chess td{border:1px solid var(--line);text-align:center;min-width:26px;height:32px;padding:0}
-.chess th{font-size:.66rem;color:var(--faint);font-weight:700;padding:.25rem .1rem;background:var(--surface)}
-.chess th.wknd{color:var(--amber)}
+.chess th{font-size:.66rem;color:var(--muted);font-weight:700;padding:.25rem .1rem;background:var(--surface)}
+.chess th.wknd{color:var(--amber-ink)}
+.chess td.bk button{display:block;width:100%;height:100%;min-height:30px;cursor:pointer}
 .chess td.obj{position:sticky;left:0;background:var(--surface);text-align:left;padding:.2rem .55rem;font-weight:700;font-size:.76rem;min-width:110px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
 .chess td.today{box-shadow:inset 0 0 0 2px var(--amber)}
 .chess td.bk{background:rgba(245,166,35,.78);cursor:pointer}
@@ -146,14 +149,24 @@ dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem}
 @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.7rem .5rem;text-align:center}
-.kpi b{font-family:var(--font-d);font-size:1.15rem;color:var(--amber);display:block}
+.kpi b{font-family:var(--font-d);font-size:1.15rem;color:var(--amber-ink);display:block}
 .kpi span{font-size:.68rem;color:var(--muted)}
 
-.empty{text-align:center;color:var(--faint);padding:2.2rem 1rem;font-size:.9rem}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--amber);color:var(--text);border-radius:999px;padding:.6rem 1.2rem;font-size:.85rem;font-weight:700;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:2.2rem 1rem;font-size:.9rem}
+.empty .btn{margin-top:.8rem}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--amber);color:var(--text);border-radius:14px;padding:.6rem 1.2rem;font-size:.85rem;font-weight:700;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:normal;max-width:calc(100vw - 2rem);width:max-content;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(min-width:900px){.toast{bottom:24px}}
 .muted{color:var(--muted)}.small{font-size:.8rem}
+
+/* PIN-шторка (не безопасность — защита от случайных глаз) */
+#lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem}
+#lock.on{display:flex}
+#lock img{width:56px;height:56px}
+#lock h2{font-size:1.05rem}
+#lock p{font-size:.85rem;color:var(--muted);text-align:center;max-width:26em}
+#lock input{max-width:200px;text-align:center;font-size:1.3rem;letter-spacing:.4em}
+#lock .err{color:var(--bad);font-size:.85rem;min-height:1.2em;font-weight:700}
 </style>
 </head>
 <body>
@@ -162,6 +175,7 @@ dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
   <img src="/assets/img/favicon.svg" alt="">
   <b>SUT<span>ON</span> CRM</b>
   <span class="sp"></span>
+  <span class="small muted" id="backup-date" title="Последний бэкап"></span>
   <button class="iconbtn" id="theme-t" title="Тема" aria-label="Переключить тему">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
@@ -171,7 +185,7 @@ dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
 </header>
 
 <nav class="tabs" id="tabs">
-  <button data-v="calls" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Прозвон</button>
+  <button data-v="calls" class="on" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Прозвон</button>
   <button data-v="objects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>Объекты</button>
   <button data-v="chess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16M16 4v16"/></svg>Шахматка</button>
   <button data-v="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/><path d="M9 15l2 2 4-4"/></svg>Брони</button>
@@ -259,9 +273,9 @@ dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
       <h3 style="font-size:.9rem;margin:.8rem 0 .3rem">3 · Оффер + закрытие на осмотр</h3>
       <div class="say">«Смотрите, по вашей квартире получается примерно [X–Y] BYN в месяц против [база] на долгосроке. Точную цифру скажу после 15-минутного осмотра — приеду, посмотрю квартиру, посчитаю и оставлю расчёт. Вам удобнее завтра днём или вечером?»</div>
       <h3 style="font-size:.9rem;margin:1rem 0 .4rem">Возражения</h3>
-      <details><summary>«Боюсь за квартиру — убьют её»</summary><div class="say">«Понимаю, это главный вопрос каждого собственника. У нас четыре уровня защиты: отбор гостей с депозитом, осмотр по чек-листу после каждого выезда, резерв на мелкий ремонт и договор, где всё это зафиксировано. Гость проводит в квартире меньше времени, чем постоянный жилец, а состояние мы проверяем после каждого выезда — не раз в год.»</div></details>
+      <details><summary>«Боюсь за квартиру — убьют её»</summary><div class="say">«Понимаю, это главный вопрос каждого собственника. У нас четыре уровня защиты: отбор гостей с депозитом, осмотр по чек-листу после каждого выезда, резерв на мелкий ремонт и договор, где всё это зафиксировано. Состояние мы проверяем после каждого выезда — не раз в год, как при долгосрочной аренде.»</div></details>
       <details><summary>«У меня уже живёт жилец»</summary><div class="say">«Отлично, значит квартира рабочая. Я не предлагаю его выселять — просто посчитаю, сколько квартира может приносить в посуточном формате. Когда жилец съедет, у вас будет готовый расчёт и предложение на руках. Давайте я приеду, посмотрю?»</div></details>
-      <details><summary>«А налоги? Это законно?»</summary><div class="say">«Полностью. Мы работаем официально как ИП, с договором. По вашим налогам как собственника подскажу на осмотре — в большинстве случаев это стандартный подоходный с аренды, как и сейчас.»</div></details>
+      <details><summary>«А налоги? Это законно?»</summary><div class="say">«Полностью законно: мы ИП, работаем по договору. Как это отразится на ваших налогах, зависит от выбранной модели — на осмотре покажу расчёт с учётом налога, чтобы вы сравнивали чистые цифры.»</div></details>
       <details><summary>«Я подумаю»</summary><div class="say">«Конечно. Единственное — расчёт бесплатный и ни к чему не обязывает. Приеду, посчитаю, оставлю цифры — и думать будете уже над конкретным предложением, а не над идеей. Завтра днём или вечером?»</div></details>
       <details><summary>«Сколько вы с этого имеете?»</summary><div class="say">«Честно: в модели управления — 20–25% выручки, за это мы делаем всё: реклама, гости, заселение, уборка, бельё, мелкий ремонт. В субаренде мы зарабатываем на разнице, но вам платим фикс выше рынка каждый месяц. Модель выбираете вы.»</div></details>
       <div class="field-g" style="margin-top:1rem">
@@ -300,6 +314,7 @@ dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
       <div class="row" style="margin-top:.8rem">
         <button class="btn btn-a" onclick="App.exportJSON()">⬇ Экспорт JSON</button>
         <label class="btn btn-g" style="cursor:pointer">⬆ Импорт JSON<input type="file" id="import-f" accept=".json" style="display:none"></label>
+        <button class="btn btn-g" onclick="App.changePin()">Сменить PIN</button>
       </div>
       <p class="small muted" style="margin-top:1rem">
         Правило до подключения Supabase: брони вносятся <b>только с этого устройства</b>, экспорт — каждый вечер.
@@ -313,8 +328,18 @@ dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
   </section>
 </main>
 
+<!-- PIN-шторка -->
+<div id="lock">
+  <img src="/assets/img/favicon.svg" alt="">
+  <h2 id="lock-t">Кабинет закрыт</h2>
+  <p id="lock-p">Введите PIN</p>
+  <input type="password" id="lock-pin" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN-код">
+  <div class="err" id="lock-err"></div>
+  <button class="btn btn-a" id="lock-go">Открыть</button>
+</div>
+
 <!-- Диалог -->
-<dialog id="dlg">
+<dialog id="dlg" aria-labelledby="dlg-t">
   <form method="dialog" class="dlg-h"><h3 id="dlg-t">—</h3><button class="iconbtn" value="cancel" aria-label="Закрыть">✕</button></form>
   <div class="dlg-b" id="dlg-b"></div>
   <div class="dlg-f">
@@ -344,20 +369,54 @@ var App = (function () {
       leads: [], objects: [], bookings: [], inspections: [], scriptNotes: '', theme: null };
   }
   function load() {
+    var raw = null;
     try {
-      var raw = localStorage.getItem(LS_KEY);
+      raw = localStorage.getItem(LS_KEY);
       if (!raw) return blank();
-      var d = JSON.parse(raw);
-      var b = blank();
-      Object.keys(b).forEach(function (k) { if (d[k] === undefined) d[k] = b[k]; });
-      return d;
-    } catch (e) { console.error('load fail', e); return blank(); }
+      return sanitizeDb(JSON.parse(raw));
+    } catch (e) {
+      console.error('load fail', e);
+      /* битые данные не затираем молча — откладываем для ручного спасения */
+      try { if (raw) localStorage.setItem(LS_KEY + '_corrupt', raw); } catch (e2) {}
+      return blank();
+    }
   }
   function save(changed) {
     if (changed !== false) db.lastChange = Date.now();
     db.savedAt = new Date().toISOString();
-    localStorage.setItem(LS_KEY, JSON.stringify(db));
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(db));
+    } catch (e) {
+      alert('⛔ Не удалось сохранить: хранилище переполнено или недоступно.\nСрочно сделайте «Экспорт JSON» — изменения могут потеряться.');
+    }
     backupBanner();
+  }
+
+  /* ---------- Санитизация (защита от битого/чужого бэкапа) ---------- */
+  function sStr(v) { return String(v == null ? '' : v); }
+  function sId(v) { var s = sStr(v).replace(/[^a-z0-9]/gi, ''); return s || uid(); }
+  function sNum(v) { var n = +v; return isFinite(n) ? n : 0; }
+  function sDate(v) { return (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) ? v : ''; }
+  function sArr(v) { return Array.isArray(v) ? v.filter(function (x) { return x && typeof x === 'object'; }) : []; }
+  function sanitizeDb(d) {
+    if (!d || typeof d !== 'object') throw new Error('не похоже на бэкап Suton');
+    var b = blank();
+    Object.keys(b).forEach(function (k) { if (d[k] === undefined) d[k] = b[k]; });
+    d.schema = sNum(d.schema) || SCHEMA;
+    d.lastExport = sNum(d.lastExport); d.lastChange = sNum(d.lastChange);
+    d.scriptNotes = sStr(d.scriptNotes);
+    d.theme = (d.theme === 'light' || d.theme === 'dark') ? d.theme : null;
+    d.leads = sArr(d.leads).map(function (x) { return { id: sId(x.id), created: sDate(x.created), name: sStr(x.name),
+      phone: sStr(x.phone), addr: sStr(x.addr), status: sStr(x.status), next: sDate(x.next), src: sStr(x.src), note: sStr(x.note) }; });
+    d.objects = sArr(d.objects).map(function (x) { return { id: sId(x.id), name: sStr(x.name), addr: sStr(x.addr),
+      rooms: sStr(x.rooms), model: sStr(x.model), rate: sNum(x.rate), owner: sStr(x.owner), ophone: sStr(x.ophone),
+      note: sStr(x.note), active: x.active !== false }; });
+    d.bookings = sArr(d.bookings).map(function (x) { return { id: sId(x.id), objId: sStr(x.objId), checkin: sDate(x.checkin),
+      checkout: sDate(x.checkout), guest: sStr(x.guest), phone: sStr(x.phone), total: sNum(x.total), deposit: sNum(x.deposit),
+      src: sStr(x.src), status: sStr(x.status), note: sStr(x.note), platformsClosed: !!x.platformsClosed, created: sDate(x.created) }; });
+    d.inspections = sArr(d.inspections).map(function (x) { return { id: sId(x.id), objId: sStr(x.objId), date: sDate(x.date),
+      checks: Array.isArray(x.checks) ? x.checks.map(function (c) { return !!c; }) : [], note: sStr(x.note) }; });
+    return d;
   }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
@@ -365,7 +424,7 @@ var App = (function () {
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmtD(iso) { if (!iso) return '—'; var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0].slice(2); }
+  function fmtD(iso) { if (!iso || typeof iso !== 'string') return '—'; var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0].slice(2); }
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function toast(m) {
     var t = $('#toast'); t.textContent = m; t.classList.add('on');
@@ -389,10 +448,18 @@ var App = (function () {
   /* ---------- Вкладки ---------- */
   $('#tabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.remove('on'); });
+    document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.remove('on'); x.removeAttribute('aria-current'); });
     document.querySelectorAll('.view').forEach(function (x) { x.classList.remove('on'); });
-    b.classList.add('on');
+    b.classList.add('on'); b.setAttribute('aria-current', 'true');
     $('#v-' + b.dataset.v).classList.add('on');
+    render();
+  });
+
+  /* ---------- Синхронизация вкладок (браузер + PWA-окно делят localStorage) ---------- */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== LS_KEY) return;
+    db = load(); applyTheme();
+    var sn2 = $('#script-notes'); if (sn2) sn2.value = db.scriptNotes || '';
     render();
   });
 
@@ -418,16 +485,16 @@ var App = (function () {
     var L = db.leads.find(function (x) { return x.id === id; }) || {};
     openDlg(id ? 'Лид' : 'Новый лид',
       '<div class="grid2">' +
-      '<div class="field-g"><label class="f">Имя</label><input id="f-name" value="' + esc(L.name) + '"></div>' +
-      '<div class="field-g"><label class="f">Телефон</label><input id="f-phone" value="' + esc(L.phone) + '"></div></div>' +
-      '<div class="field-g"><label class="f">Адрес / ЖК</label><input id="f-addr" value="' + esc(L.addr) + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-name">Имя</label><input id="f-name" value="' + esc(L.name) + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-phone">Телефон</label><input id="f-phone" value="' + esc(L.phone) + '"></div></div>' +
+      '<div class="field-g"><label class="f" for="f-addr">Адрес / ЖК</label><input id="f-addr" value="' + esc(L.addr) + '"></div>' +
       '<div class="grid2">' +
-      '<div class="field-g"><label class="f">Статус</label><select id="f-st">' +
+      '<div class="field-g"><label class="f" for="f-st">Статус</label><select id="f-st">' +
       Object.keys(LEAD_ST).map(function (k) { return '<option value="' + k + '"' + (L.status === k ? ' selected' : '') + '>' + LEAD_ST[k][0] + '</option>'; }).join('') +
       '</select></div>' +
-      '<div class="field-g"><label class="f">Следующее касание</label><input type="date" id="f-next" value="' + esc(L.next) + '"></div></div>' +
-      '<div class="field-g"><label class="f">Источник</label><input id="f-src" value="' + esc(L.src) + '" placeholder="Куфар, Онлайнер, рекомендация..."></div>' +
-      '<div class="field-g"><label class="f">Заметки</label><textarea id="f-note" rows="3">' + esc(L.note) + '</textarea></div>',
+      '<div class="field-g"><label class="f" for="f-next">Следующее касание</label><input type="date" id="f-next" value="' + esc(L.next) + '"></div></div>' +
+      '<div class="field-g"><label class="f" for="f-src">Источник</label><input id="f-src" value="' + esc(L.src) + '" placeholder="Куфар, Онлайнер, рекомендация..."></div>' +
+      '<div class="field-g"><label class="f" for="f-note">Заметки</label><textarea id="f-note" rows="3">' + esc(L.note) + '</textarea></div>',
       function () {
         if (!fv('f-name') && !fv('f-phone')) { toast('Нужно имя или телефон'); return false; }
         var o = { id: L.id || uid(), created: L.created || todayISO(), name: fv('f-name'), phone: fv('f-phone'),
@@ -467,8 +534,8 @@ var App = (function () {
         (L.note ? '<div class="note">' + esc(L.note) + '</div>' : '') +
         '<div class="act">' +
         (L.phone ? '<a class="btn btn-a btn-sm" href="tel:' + esc(L.phone) + '">Позвонить</a>' : '') +
-        '<button class="btn btn-g btn-sm" onclick="App.leadForm(\'' + L.id + '\')">Открыть</button></div></div>';
-    }).join('') : '<div class="empty">Пока пусто. Жми «+ Лид» — и в бой.</div>';
+        '<button class="btn btn-g btn-sm" onclick="App.leadForm(\'' + esc(L.id) + '\')">Открыть</button></div></div>';
+    }).join('') : '<div class="empty">Пока пусто. Первый звонок начинается с первого лида.<br><button class="btn btn-a btn-sm" onclick="App.leadForm()">+ Добавить лида</button></div>';
   }
 
   /* ============ ОБЪЕКТЫ ============ */
@@ -476,18 +543,18 @@ var App = (function () {
   function objForm(id) {
     var O = db.objects.find(function (x) { return x.id === id; }) || {};
     openDlg(id ? 'Объект' : 'Новый объект',
-      '<div class="field-g"><label class="f">Название (короткое, для шахматки)</label><input id="f-name" value="' + esc(O.name) + '" placeholder="Пример: Маяк-1к"></div>' +
-      '<div class="field-g"><label class="f">Адрес</label><input id="f-addr" value="' + esc(O.addr) + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-name">Название (короткое, для шахматки)</label><input id="f-name" value="' + esc(O.name) + '" placeholder="Пример: Маяк-1к"></div>' +
+      '<div class="field-g"><label class="f" for="f-addr">Адрес</label><input id="f-addr" value="' + esc(O.addr) + '"></div>' +
       '<div class="grid3">' +
-      '<div class="field-g"><label class="f">Комнат</label><select id="f-rooms">' +
+      '<div class="field-g"><label class="f" for="f-rooms">Комнат</label><select id="f-rooms">' +
       ['studio', 'r1', 'r2', 'r3'].map(function (r, i) { return '<option value="' + r + '"' + (O.rooms === r ? ' selected' : '') + '>' + ['Студия', '1', '2', '3'][i] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field-g"><label class="f">Модель</label><select id="f-model">' +
+      '<div class="field-g"><label class="f" for="f-model">Модель</label><select id="f-model">' +
       Object.keys(MODELS).map(function (k) { return '<option value="' + k + '"' + (O.model === k ? ' selected' : '') + '>' + MODELS[k] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field-g"><label class="f">BYN/ночь</label><input type="number" id="f-rate" value="' + (O.rate || '') + '"></div></div>' +
+      '<div class="field-g"><label class="f" for="f-rate">BYN/ночь</label><input type="number" id="f-rate" value="' + (sNum(O.rate) || '') + '"></div></div>' +
       '<div class="grid2">' +
-      '<div class="field-g"><label class="f">Собственник</label><input id="f-owner" value="' + esc(O.owner) + '"></div>' +
-      '<div class="field-g"><label class="f">Телефон собственника</label><input id="f-ophone" value="' + esc(O.ophone) + '"></div></div>' +
-      '<div class="field-g"><label class="f">Заметки (ключи, wi-fi, парковка...)</label><textarea id="f-note" rows="3">' + esc(O.note) + '</textarea></div>' +
+      '<div class="field-g"><label class="f" for="f-owner">Собственник</label><input id="f-owner" value="' + esc(O.owner) + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-ophone">Телефон собственника</label><input id="f-ophone" value="' + esc(O.ophone) + '"></div></div>' +
+      '<div class="field-g"><label class="f" for="f-note">Заметки (ключи, wi-fi, парковка...)</label><textarea id="f-note" rows="3">' + esc(O.note) + '</textarea></div>' +
       '<div class="row"><label class="row" style="gap:.45rem"><input type="checkbox" id="f-active"' + (O.active !== false ? ' checked' : '') + '> Активен (принимает брони)</label></div>',
       function () {
         if (!fv('f-name')) { toast('Название обязательно'); return false; }
@@ -507,11 +574,11 @@ var App = (function () {
       var cnt = db.bookings.filter(function (b) { return b.objId === O.id && b.status !== 'cancel'; }).length;
       return '<div class="item"><div class="t"><b>' + esc(O.name) + '</b>' +
         '<span class="badge ' + (O.active !== false ? 'b-ok' : 'b-mut') + '">' + (O.active !== false ? 'активен' : 'пауза') + '</span></div>' +
-        '<div class="sub">' + esc(O.addr || '') + ' · ' + (MODELS[O.model] || '') + (O.rate ? ' · ' + O.rate + ' BYN/ночь' : '') + ' · броней: ' + cnt + '</div>' +
+        '<div class="sub">' + esc(O.addr || '') + ' · ' + (MODELS[O.model] || '') + (O.rate ? ' · ' + esc(O.rate) + ' BYN/ночь' : '') + ' · броней: ' + cnt + '</div>' +
         (O.owner ? '<div class="sub">Собственник: ' + esc(O.owner) + (O.ophone ? ' · <a href="tel:' + esc(O.ophone) + '">' + esc(O.ophone) + '</a>' : '') + '</div>' : '') +
-        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.objForm(\'' + O.id + '\')">Открыть</button>' +
-        '<button class="btn btn-g btn-sm" onclick="App.bookForm(null,\'' + O.id + '\')">+ Бронь</button></div></div>';
-    }).join('') : '<div class="empty">Объектов пока нет. Первый подписанный договор — и он появится здесь.</div>';
+        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.objForm(\'' + esc(O.id) + '\')">Открыть</button>' +
+        '<button class="btn btn-g btn-sm" onclick="App.bookForm(null,\'' + esc(O.id) + '\')">+ Бронь</button></div></div>';
+    }).join('') : '<div class="empty">Объектов пока нет. Первый подписанный договор — и он появится здесь.<br><button class="btn btn-a btn-sm" onclick="App.objForm()">+ Добавить объект</button></div>';
   }
 
   /* ============ БРОНИ ============ */
@@ -527,22 +594,22 @@ var App = (function () {
     var B = db.bookings.find(function (x) { return x.id === id; }) || {};
     if (!db.objects.length) { toast('Сначала добавьте объект'); return; }
     openDlg(id ? 'Бронь' : 'Новая бронь',
-      '<div class="field-g"><label class="f">Объект</label><select id="f-obj">' +
-      db.objects.map(function (o) { return '<option value="' + o.id + '"' + ((B.objId || presetObj) === o.id ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field-g"><label class="f" for="f-obj">Объект</label><select id="f-obj">' +
+      db.objects.map(function (o) { return '<option value="' + esc(o.id) + '"' + ((B.objId || presetObj) === o.id ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select></div>' +
       '<div class="grid2">' +
-      '<div class="field-g"><label class="f">Заезд</label><input type="date" id="f-in" value="' + esc(B.checkin) + '"></div>' +
-      '<div class="field-g"><label class="f">Выезд</label><input type="date" id="f-out" value="' + esc(B.checkout) + '"></div></div>' +
+      '<div class="field-g"><label class="f" for="f-in">Заезд</label><input type="date" id="f-in" value="' + esc(B.checkin) + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-out">Выезд</label><input type="date" id="f-out" value="' + esc(B.checkout) + '"></div></div>' +
       '<div class="grid2">' +
-      '<div class="field-g"><label class="f">Гость</label><input id="f-guest" value="' + esc(B.guest) + '"></div>' +
-      '<div class="field-g"><label class="f">Телефон</label><input id="f-phone" value="' + esc(B.phone) + '"></div></div>' +
+      '<div class="field-g"><label class="f" for="f-guest">Гость</label><input id="f-guest" value="' + esc(B.guest) + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-phone">Телефон</label><input id="f-phone" value="' + esc(B.phone) + '"></div></div>' +
       '<div class="grid3">' +
-      '<div class="field-g"><label class="f">Сумма, BYN</label><input type="number" id="f-total" value="' + (B.total || '') + '"></div>' +
-      '<div class="field-g"><label class="f">Депозит, BYN</label><input type="number" id="f-dep" value="' + (B.deposit || '') + '"></div>' +
-      '<div class="field-g"><label class="f">Источник</label><select id="f-src">' +
+      '<div class="field-g"><label class="f" for="f-total">Сумма, BYN</label><input type="number" id="f-total" value="' + (sNum(B.total) || '') + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-dep">Депозит, BYN</label><input type="number" id="f-dep" value="' + (sNum(B.deposit) || '') + '"></div>' +
+      '<div class="field-g"><label class="f" for="f-src">Источник</label><select id="f-src">' +
       ['Прямая', 'Авито', 'Суточно', 'Островок', 'Сайт', 'Другое'].map(function (s) { return '<option' + (B.src === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
-      '<div class="field-g"><label class="f">Статус</label><select id="f-st">' +
+      '<div class="field-g"><label class="f" for="f-st">Статус</label><select id="f-st">' +
       Object.keys(BOOK_ST).map(function (k) { return '<option value="' + k + '"' + (B.status === k ? ' selected' : '') + '>' + BOOK_ST[k][0] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field-g"><label class="f">Заметка</label><textarea id="f-note" rows="2">' + esc(B.note) + '</textarea></div>' +
+      '<div class="field-g"><label class="f" for="f-note">Заметка</label><textarea id="f-note" rows="2">' + esc(B.note) + '</textarea></div>' +
       '<div class="banner" style="margin:0"><label class="row" style="gap:.5rem"><input type="checkbox" id="f-closed"' + (B.platformsClosed ? ' checked' : '') + '> Даты закрыты на всех внешних площадках (Авито/Суточно/Островок)</label></div>',
       function () {
         var cin = fv('f-in'), cout = fv('f-out');
@@ -575,8 +642,8 @@ var App = (function () {
         (B.total ? ' · ' + fmtN(B.total) + ' BYN' : '') + ' · ' + esc(B.src || '') +
         (B.platformsClosed ? '' : ' · <span class="due">⚠ площадки не закрыты</span>') + '</div>' +
         (B.note ? '<div class="note">' + esc(B.note) + '</div>' : '') +
-        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.bookForm(\'' + B.id + '\')">Открыть</button></div></div>';
-    }).join('') : '<div class="empty">Броней нет. Появится объект — появятся и они.</div>';
+        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.bookForm(\'' + esc(B.id) + '\')">Открыть</button></div></div>';
+    }).join('') : '<div class="empty">Броней нет. Появится объект — появятся и они.<br><button class="btn btn-a btn-sm" onclick="App.bookForm()">+ Добавить бронь</button></div>';
   }
 
   /* ============ ШАХМАТКА ============ */
@@ -614,7 +681,7 @@ var App = (function () {
           var nxt = new Date(y, m, d + 1);
           var nIso = nxt.getFullYear() + '-' + String(nxt.getMonth() + 1).padStart(2, '0') + '-' + String(nxt.getDate()).padStart(2, '0');
           if (bk.checkout === nIso) cls.push('en');
-          r += '<td class="' + cls.join(' ') + '" title="' + esc((bk.guest || 'Гость') + ' ' + fmtD(bk.checkin) + '–' + fmtD(bk.checkout)) + '" onclick="App.bookForm(\'' + bk.id + '\')"></td>';
+          r += '<td class="' + cls.join(' ') + '"><button type="button" onclick="App.bookForm(\'' + esc(bk.id) + '\')" aria-label="' + esc((bk.guest || 'Гость') + ' ' + fmtD(bk.checkin) + '–' + fmtD(bk.checkout)) + '" title="' + esc((bk.guest || 'Гость') + ' ' + fmtD(bk.checkin) + '–' + fmtD(bk.checkout)) + '"></button></td>';
         } else {
           r += '<td class="' + cls.join(' ') + '"></td>';
         }
@@ -633,14 +700,14 @@ var App = (function () {
     var checks = I.checks || CHECK_ITEMS.map(function () { return false; });
     openDlg(id ? 'Осмотр' : 'Новый осмотр',
       '<div class="grid2">' +
-      '<div class="field-g"><label class="f">Объект</label><select id="f-obj">' +
-      db.objects.map(function (o) { return '<option value="' + o.id + '"' + (I.objId === o.id ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field-g"><label class="f">Дата</label><input type="date" id="f-date" value="' + (I.date || todayISO()) + '"></div></div>' +
+      '<div class="field-g"><label class="f" for="f-obj">Объект</label><select id="f-obj">' +
+      db.objects.map(function (o) { return '<option value="' + esc(o.id) + '"' + (I.objId === o.id ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field-g"><label class="f" for="f-date">Дата</label><input type="date" id="f-date" value="' + (sDate(I.date) || todayISO()) + '"></div></div>' +
       '<div class="field-g"><label class="f">Чек-лист</label>' +
       CHECK_ITEMS.map(function (c, i) {
         return '<label class="chk"><input type="checkbox" class="f-chk" data-i="' + i + '"' + (checks[i] ? ' checked' : '') + '> ' + c + '</label>';
       }).join('') + '</div>' +
-      '<div class="field-g"><label class="f">Проблемы / что чинить</label><textarea id="f-note" rows="2">' + esc(I.note) + '</textarea></div>',
+      '<div class="field-g"><label class="f" for="f-note">Проблемы / что чинить</label><textarea id="f-note" rows="2">' + esc(I.note) + '</textarea></div>',
       function () {
         var cs = Array.prototype.map.call(document.querySelectorAll('.f-chk'), function (c) { return c.checked; });
         var o = { id: I.id || uid(), objId: fv('f-obj'), date: fv('f-date'), checks: cs, note: fv('f-note') };
@@ -658,8 +725,8 @@ var App = (function () {
       return '<div class="item"><div class="t"><b>' + fmtD(I.date) + ' · ' + esc(O.name || '?') + '</b>' +
         '<span class="badge ' + (ok ? 'b-ok' : 'b-warn') + '">' + done + '/' + all + (I.note ? ' · есть проблемы' : '') + '</span></div>' +
         (I.note ? '<div class="note">' + esc(I.note) + '</div>' : '') +
-        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.inspForm(\'' + I.id + '\')">Открыть</button></div></div>';
-    }).join('') : '<div class="empty">После первого выезда гостя — сюда.</div>';
+        '<div class="act"><button class="btn btn-g btn-sm" onclick="App.inspForm(\'' + esc(I.id) + '\')">Открыть</button></div></div>';
+    }).join('') : '<div class="empty">После первого выезда гостя — сюда.<br><button class="btn btn-a btn-sm" onclick="App.inspForm()">+ Провести осмотр</button></div>';
   }
 
   /* ============ РАСЧЁТ (как на сайте) ============ */
@@ -694,11 +761,10 @@ var App = (function () {
       try {
         var d = JSON.parse(r.result);
         if (!d || typeof d !== 'object' || !Array.isArray(d.leads)) throw new Error('не похоже на бэкап Suton');
+        d = sanitizeDb(d);
         if (!confirm('Импорт заменит текущие данные (' + db.leads.length + ' лидов, ' + db.bookings.length + ' броней) на данные из файла (' +
-          (d.leads || []).length + ' лидов, ' + (d.bookings || []).length + ' броней). Продолжить?')) return;
-        var b = blank();
-        Object.keys(b).forEach(function (k) { if (d[k] === undefined) d[k] = b[k]; });
-        db = d; save(); applyTheme(); render(); toast('Импорт выполнен');
+          d.leads.length + ' лидов, ' + d.bookings.length + ' броней). Продолжить?')) return;
+        db = d; save(); applyTheme(); sn.value = db.scriptNotes || ''; render(); toast('Импорт выполнен');
       } catch (e) { alert('Файл не читается: ' + e.message); }
     };
     r.readAsText(f); this.value = '';
@@ -707,6 +773,9 @@ var App = (function () {
     var need = db.lastChange && db.lastChange > (db.lastExport || 0) && (Date.now() - (db.lastExport || 0)) > 24 * 3600 * 1000 &&
       (db.leads.length || db.bookings.length || db.objects.length);
     $('#backup-banner').style.display = need ? 'flex' : 'none';
+    var bd = $('#backup-date');
+    bd.textContent = db.lastExport ? 'бэкап: ' + new Date(db.lastExport).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }) : 'бэкапа нет';
+    bd.className = need ? 'small due' : 'small muted';
   }
   function renderData() {
     $('#data-stats').innerHTML = 'Лидов: <b>' + db.leads.length + '</b> · Объектов: <b>' + db.objects.length + '</b> · Броней: <b>' +
@@ -718,6 +787,50 @@ var App = (function () {
   var sn = $('#script-notes');
   sn.value = db.scriptNotes || '';
   sn.addEventListener('change', function () { db.scriptNotes = sn.value; save(false); toast('Заметки сохранены'); });
+
+  /* ============ PIN-шторка (защита от случайных глаз, не безопасность) ============ */
+  var PIN_KEY = 'suton_crm_pin';
+  function pinHash(s) { var h = 5381; s = 'suton|' + s; for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; } return String(h); }
+  function initLock() {
+    var stored = null;
+    try { stored = localStorage.getItem(PIN_KEY); } catch (e) {}
+    var lock = $('#lock'), pin = $('#lock-pin'), err = $('#lock-err');
+    var setMode = !stored;
+    if (!setMode && sessionStorage.getItem('suton_unlocked') === '1') return;
+    if (setMode) {
+      $('#lock-t').textContent = 'Задайте PIN кабинета';
+      $('#lock-p').textContent = '4–6 цифр. PIN закрывает кабинет от случайных глаз на этом устройстве.';
+      $('#lock-go').textContent = 'Сохранить и войти';
+    }
+    lock.classList.add('on');
+    function go() {
+      var v = pin.value.trim();
+      if (!/^\d{4,6}$/.test(v)) { err.textContent = 'PIN — от 4 до 6 цифр'; pin.value = ''; return; }
+      if (setMode) { try { localStorage.setItem(PIN_KEY, pinHash(v)); } catch (e) {} }
+      else if (pinHash(v) !== stored) { err.textContent = 'Неверный PIN'; pin.value = ''; return; }
+      try { sessionStorage.setItem('suton_unlocked', '1'); } catch (e) {}
+      lock.classList.remove('on'); pin.value = '';
+    }
+    $('#lock-go').addEventListener('click', go);
+    pin.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    setTimeout(function () { pin.focus(); }, 50);
+  }
+  function changePin() {
+    var stored = null;
+    try { stored = localStorage.getItem(PIN_KEY); } catch (e) {}
+    if (stored) {
+      var old = prompt('Текущий PIN:');
+      if (old === null) return;
+      if (pinHash(old.trim()) !== stored) { toast('Неверный PIN'); return; }
+    }
+    var np = prompt('Новый PIN (4–6 цифр):');
+    if (np === null) return;
+    np = np.trim();
+    if (!/^\d{4,6}$/.test(np)) { toast('PIN — от 4 до 6 цифр'); return; }
+    try { localStorage.setItem(PIN_KEY, pinHash(np)); } catch (e) {}
+    toast('PIN обновлён');
+  }
+  initLock();
 
   /* ============ Рендер и запуск ============ */
   function render() { renderLeads(); renderObjects(); renderBookings(); renderChess(); renderInspections(); renderData(); backupBanner(); }
@@ -731,7 +844,7 @@ var App = (function () {
   }
 
   return { leadForm: leadForm, objForm: objForm, bookForm: bookForm, inspForm: inspForm,
-    chessNav: chessNav, exportJSON: exportJSON };
+    chessNav: chessNav, exportJSON: exportJSON, changePin: changePin };
 })();
 </script>
 </body>

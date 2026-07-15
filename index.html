@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suton — посуточная аренда квартир в Минске. Сдайте квартиру в управление</title>
+<title>Suton — посуточная аренда и управление квартирами в Минске</title>
 <meta name="description" content="Suton берёт вашу квартиру в субаренду или управление: гости, уборка, заселение 24/7 и стабильные выплаты. Посуточная аренда квартир в Минске — доход выше долгосрочной аренды.">
 <link rel="canonical" href="https://suton.by/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css">
 <script type="application/ld+json">
 {
@@ -41,8 +41,8 @@
       <img class="brand__mark" src="/assets/img/logo.svg" alt="" width="34" height="34">
       <span class="brand__name">SUT<span>ON</span></span>
     </a>
-    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav" aria-label="Основная навигация">
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Основная навигация">
       <a href="/sdat/">Собственникам</a>
       <a href="/snyat/">Гостям</a>
       <a href="/pravila/">Правила</a>
@@ -59,7 +59,7 @@
     <div class="container hero__grid">
       <div>
         <p class="kicker">Минск · посуточная аренда</p>
-        <h1>Ваша квартира работает.<br><em>Вы — нет.</em></h1>
+        <h1>Посуточная аренда в Минске: квартира работает. <em>Вы — нет.</em></h1>
         <p class="hero__sub">Suton берёт квартиру в субаренду или управление: гости, уборка, бельё, заселение 24/7 и выплаты без задержек. Вам остаётся получать доход.</p>
         <div class="hero__cta">
           <a class="btn btn--amber btn--lg" href="/sdat/">Сдать квартиру</a>
@@ -80,7 +80,7 @@
       <div class="doors">
         <a class="door door--main reveal" href="/sdat/">
           <span class="door__tag">Собственникам · главное</span>
-          <h3>Сдайте квартиру — и забудьте о ней в хорошем смысле</h3>
+          <h2>Сдайте квартиру — и забудьте о ней в хорошем смысле</h2>
           <p>Три модели на выбор: субаренда с фиксированной ставкой, управление за процент или гарантия + апсайд. Посчитайте свой доход за 30 секунд.</p>
           <span class="door__go">Посчитать доход
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -88,9 +88,9 @@
         </a>
         <a class="door reveal" href="/snyat/">
           <span class="door__tag">Гостям</span>
-          <h3>Снять квартиру посуточно</h3>
+          <h2>Снять квартиру посуточно</h2>
           <p>Чистые квартиры в новых ЖК Минска. Заселение 24/7, бельё и уборка — как в отеле, свобода — как дома.</p>
-          <span class="door__go">Выбрать квартиру
+          <span class="door__go">Подобрать квартиру
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </a>
@@ -142,7 +142,7 @@
         <div class="card">
           <div class="card__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Квартира под присмотром</h3>
-          <p>Осмотр после каждого выезда по чек-листу, депозиты гостей, правила проживания и страховой резерв.</p>
+          <p>Осмотр после каждого выезда по чек-листу, депозиты гостей, правила проживания и резерв на мелкий ремонт.</p>
         </div>
         <div class="card">
           <div class="card__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></div>
@@ -159,7 +159,7 @@
       <div class="cta-band reveal">
         <div>
           <h2>Сколько принесёт ваша квартира?</h2>
-          <p>Калькулятор сравнит долгосрочную аренду с тремя моделями Suton — по реальным ставкам минского рынка.</p>
+          <p>Калькулятор сравнит долгосрочную аренду с тремя моделями Suton — по ориентирам минского рынка.</p>
         </div>
         <a class="btn btn--amber btn--lg" href="/sdat/#calc">Посчитать за 30 секунд</a>
       </div>

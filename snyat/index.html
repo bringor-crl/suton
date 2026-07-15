@@ -13,11 +13,23 @@
 <meta property="og:url" content="https://suton.by/snyat/">
 <meta property="og:image" content="https://suton.by/assets/img/og.png">
 <meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Посуточная аренда квартир в Минске",
+  "serviceType": "Краткосрочная аренда жилья",
+  "provider": { "@type": "LocalBusiness", "name": "Suton", "url": "https://suton.by/" },
+  "areaServed": "Минск",
+  "description": "Квартиры посуточно в новых ЖК Минска: уборка и свежее бельё перед каждым заездом, заселение в любое время, честные условия и депозит."
+}
+</script>
 </head>
 <body>
 
@@ -27,8 +39,8 @@
       <img class="brand__mark" src="/assets/img/logo.svg" alt="" width="34" height="34">
       <span class="brand__name">SUT<span>ON</span></span>
     </a>
-    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav" aria-label="Основная навигация">
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Основная навигация">
       <a href="/sdat/">Собственникам</a>
       <a href="/snyat/" aria-current="page">Гостям</a>
       <a href="/pravila/">Правила</a>
@@ -48,7 +60,7 @@
       <div class="hero__cta">
         <a class="btn btn--amber btn--lg" data-tg href="#" rel="noopener">Подобрать квартиру в Telegram</a>
       </div>
-      <p class="hero__note">Напишите даты и район — предложим варианты в течение часа</p>
+      <p class="hero__note">Напишите даты и район — ответим в тот же день</p>
     </div>
   </section>
 
@@ -62,7 +74,7 @@
         <div class="card"><h3>Чистота отеля</h3><p>Профессиональная уборка и свежее бельё перед каждым заездом — без «как после прошлых жильцов».</p></div>
         <div class="card"><h3>Заселение 24/7</h3><p>Поздний рейс или ранний поезд — не проблема. Инструкция по заселению приходит заранее.</p></div>
         <div class="card"><h3>Всё для жизни</h3><p>Кухня с посудой, фен, утюг, полотенца, Wi-Fi. Приезжайте с одной сумкой.</p></div>
-        <div class="card"><h3>Честные условия</h3><p>Цена не меняется после брони. Правила проживания известны до заезда, депозит возвращается при выезде.</p></div>
+        <div class="card"><h3>Честные условия</h3><p>Цена не меняется после брони. <a href="/pravila/" style="text-decoration:underline">Правила проживания</a> известны до заезда, депозит возвращается при выезде.</p></div>
       </div>
       <div class="cta-band mt-3 reveal">
         <div>

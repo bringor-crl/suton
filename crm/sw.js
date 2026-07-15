@@ -21,8 +21,10 @@ self.addEventListener('fetch', function (e) {
   if (url.origin === location.origin && (url.pathname === '/crm/' || url.pathname === '/crm/index.html')) {
     e.respondWith(
       fetch(e.request).then(function (r) {
-        var copy = r.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        if (r.ok) {
+          var copy = r.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        }
         return r;
       }).catch(function () { return caches.match(e.request); })
     );
