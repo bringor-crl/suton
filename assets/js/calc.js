@@ -13,13 +13,14 @@
     segment: { std: 1.0, new: 1.15, center: 1.35 },
     /* модели Suton */
     subrentPremium: 1.15,   /* субаренда: платим собственнику долгосрок +15%, фикс */
-    mgmtShareLo: 0.75,      /* управление: доля собственника от выручки */
+    opex: 0.30,             /* операционные расходы до раздела: коммуналка, расходники, комиссии площадок */
+    mgmtShareLo: 0.75,      /* управление: доля собственника от выручки ПОСЛЕ расходов */
     mgmtShareHi: 0.80,
     upsideShare: 0.40,      /* гарантия+апсайд: доля собственника от превышения над гарантией */
     daysPerMonth: 30.4
   };
 
-  var state = { rooms: 'r1', segment: 'new', occupancy: 0.78, longterm: MARKET.longterm.r1 };
+  var state = { rooms: 'r1', segment: 'new', occupancy: 0.70, longterm: MARKET.longterm.r1 };
 
   var $ = function (s) { return document.querySelector(s); };
   var fmt = function (n) { return Math.round(n).toLocaleString('ru-RU'); };
@@ -38,15 +39,16 @@
   function calc() {
     var nightly = MARKET.nightly[state.rooms] * MARKET.segment[state.segment];
     var gross = nightly * MARKET.daysPerMonth * state.occupancy;
+    var net = gross * (1 - MARKET.opex); /* после коммуналки, расходников, комиссий площадок */
 
-    var base = state.longterm;
+    var base = Math.max(0, state.longterm);
     var sub = base * MARKET.subrentPremium;
-    var mgmtLo = gross * MARKET.mgmtShareLo;
-    var mgmtHi = gross * MARKET.mgmtShareHi;
+    var mgmtLo = net * MARKET.mgmtShareLo;
+    var mgmtHi = net * MARKET.mgmtShareHi;
     var mgmtMid = (mgmtLo + mgmtHi) / 2;
     var gar = base + Math.max(0, mgmtMid - base) * MARKET.upsideShare;
 
-    els.nightly.textContent = fmt(nightly) + ' BYN/ночь · выручка ~' + fmt(gross) + ' BYN/мес';
+    els.nightly.textContent = fmt(nightly) + ' BYN/ночь · выручка ~' + fmt(gross) + ' BYN/мес, после расходов ~' + fmt(net);
 
     els.vBase.textContent = fmt(base) + ' BYN';
     els.vSub.textContent  = fmt(sub) + ' BYN';

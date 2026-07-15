@@ -252,7 +252,7 @@ dialog::backdrop{background:rgba(10,8,20,.66);backdrop-filter:blur(3px)}
     <div class="panel script">
       <p class="small muted">Цель звонка — не продать управление, а назначить осмотр. Продаёт осмотр.</p>
       <h3 style="font-size:.9rem;margin:.8rem 0 .3rem">1 · Открытие (15 сек)</h3>
-      <div class="say">«Здравствуйте, [имя]! Меня зовут Владимир, компания Suton. Вы сдаёте квартиру на [адрес/ЖК]? Звоню, потому что мы берём квартиры в этом доме в управление — собственник получает на 30–50% больше долгосрочной аренды, ничего не делая. Есть две минуты?»</div>
+      <div class="say">«Здравствуйте, [имя]! Меня зовут Владимир, компания Suton. Вы сдаёте квартиру на [адрес/ЖК]? Звоню, потому что мы берём квартиры в этом доме в управление — собственник получает на 30–60% больше долгосрочной аренды, ничего не делая. Есть две минуты?»</div>
       <h3 style="font-size:.9rem;margin:.8rem 0 .3rem">2 · Квалификация</h3>
       <div class="say">«Подскажите: квартира сейчас сдана или простаивает? … За сколько сдаёте / сдавали бы на долгосрок?»</div>
       <p class="small muted">Считаем в «Расчёте» прямо во время разговора — называем вилку по трём моделям.</p>
@@ -664,15 +664,16 @@ var App = (function () {
 
   /* ============ РАСЧЁТ (как на сайте) ============ */
   var MARKET = { nightly: { studio: 85, r1: 100, r2: 130, r3: 170 }, segment: { std: 1, new: 1.15, center: 1.35 },
-    subrentPremium: 1.15, shareLo: .75, shareHi: .8, upside: .4, days: 30.4, occ: .78 };
+    subrentPremium: 1.15, opex: .30, shareLo: .75, shareHi: .8, upside: .4, days: 30.4, occ: .70 };
   function quickCalc() {
-    var lt = +fv('q-lt') || 0;
+    var lt = Math.max(0, +fv('q-lt') || 0);
     var gross = MARKET.nightly[fv('q-rooms')] * MARKET.segment[fv('q-seg')] * MARKET.days * MARKET.occ;
-    var lo = gross * MARKET.shareLo, hi = gross * MARKET.shareHi, mid = (lo + hi) / 2;
+    var net = gross * (1 - MARKET.opex);
+    var lo = net * MARKET.shareLo, hi = net * MARKET.shareHi, mid = (lo + hi) / 2;
     $('#q-sub').textContent = fmtN(lt * MARKET.subrentPremium);
     $('#q-mgmt').textContent = fmtN(lo) + '–' + fmtN(hi);
     $('#q-gar').textContent = fmtN(lt + Math.max(0, mid - lt) * MARKET.upside);
-    $('#q-note').textContent = 'При загрузке ' + Math.round(MARKET.occ * 100) + '% и выручке ~' + fmtN(gross) + ' BYN/мес. Все цифры — BYN в месяц собственнику.';
+    $('#q-note').textContent = 'При загрузке ' + Math.round(MARKET.occ * 100) + '%: выручка ~' + fmtN(gross) + ' BYN/мес, после расходов (~30%) ~' + fmtN(net) + '. Все цифры — BYN в месяц собственнику.';
   }
   ['q-rooms', 'q-seg', 'q-lt'].forEach(function (id) { document.getElementById(id).addEventListener('input', quickCalc); });
 
